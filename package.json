@@ -1,0 +1,19 @@
+{
+  "name": "grupoepj-vendas",
+  "version": "1.0.0",
+  "description": "Página de vendas e painel administrativo do Grupoepj",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --no-warnings server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "compression": "^1.8.2",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "private": true
+}

@@ -1,0 +1,24 @@
+# Configuração do Render (Blueprint). O Render lê este arquivo e cria o serviço sozinho.
+services:
+  - type: web
+    name: grupoepj-vendas
+    runtime: node
+    plan: starter          # o plano grátis não aceita disco: os dados se perderiam
+    region: virginia       # a região do Render mais próxima do Brasil
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/version
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data   # banco de dados e fotos ficam no disco permanente
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false        # o Render pede para você digitar a senha na hora de criar
+    disk:
+      name: dados
+      mountPath: /var/data
+      sizeGB: 1
