@@ -409,6 +409,22 @@ app.post('/api/track', express.text({ type: () => true, limit: '64kb' }), (req, 
   );
 });
 
+/* destaques para o banner (público): mais vistos, mais adicionados ao carrinho e mais cotados nos últimos 30 dias */
+let hlCache = null;
+app.get('/api/highlights', (req, res) => {
+  res.set('Cache-Control', 'public, max-age=60');
+  if (hlCache && hlCache.at > Date.now() - 60e3) return res.json(hlCache.data);
+  const since = Date.now() - 30 * 864e5;
+  const ids = (sql) => db.prepare(sql).all(since).map((r) => r.id);
+  const data = {
+    viewed: ids("SELECT product_id id FROM events WHERE type='view' AND product_id IS NOT NULL AND ts>=? GROUP BY product_id ORDER BY COUNT(*) DESC LIMIT 5"),
+    added: ids("SELECT product_id id FROM events WHERE type='add_to_cart' AND product_id IS NOT NULL AND ts>=? GROUP BY product_id ORDER BY SUM(qty) DESC LIMIT 5"),
+    quoted: ids("SELECT product_id id FROM events WHERE type='quote' AND product_id IS NOT NULL AND ts>=? GROUP BY product_id ORDER BY COUNT(*) DESC LIMIT 5")
+  };
+  hlCache = { at: Date.now(), data };
+  res.json(data);
+});
+
 /* relatórios */
 function range(req) {
   const days = Math.max(1, Math.min(3650, Number(req.query.days) || 30));
@@ -430,6 +446,8 @@ app.get('/api/stats', auth, (req, res) => {
     FROM events WHERE type='add_to_cart' AND ts>=? AND product_id IS NOT NULL GROUP BY product_id ORDER BY qty DESC`, since);
   const byProductQuotes = all(`SELECT product_id id, MAX(product_name) name, COUNT(*) quotes, SUM(qty) qty, COALESCE(SUM(value),0) value
     FROM events WHERE type='quote' AND ts>=? AND product_id IS NOT NULL GROUP BY product_id ORDER BY quotes DESC, qty DESC`, since);
+  const byProductViews = all(`SELECT product_id id, MAX(product_name) name, COUNT(*) n, COUNT(DISTINCT visitor) people
+    FROM events WHERE type='view' AND ts>=? AND product_id IS NOT NULL GROUP BY product_id ORDER BY n DESC LIMIT 50`, since);
   const bySeller = all(`SELECT seller, COUNT(*) quotes, COALESCE(SUM(total),0) value FROM quotes WHERE ts>=? GROUP BY seller ORDER BY quotes DESC`, since);
   const sellerContacts = all(`SELECT seller, COUNT(*) n FROM events WHERE type='click' AND ref='vendedor' AND ts>=? GROUP BY seller ORDER BY n DESC`, since);
   const clicks = all(`SELECT product_name label, COUNT(*) n FROM events WHERE type='click' AND COALESCE(ref,'')<>'vendedor' AND ts>=? GROUP BY product_name ORDER BY n DESC LIMIT 20`, since);
@@ -445,7 +463,7 @@ app.get('/api/stats', auth, (req, res) => {
       quotes: one('SELECT COUNT(*) n FROM quotes WHERE ts>=? AND ts<?', a, b).n
     });
   }
-  res.json({ days, totals, byProductAdds, byProductQuotes, bySeller, sellerContacts, clicks, daily });
+  res.json({ days, totals, byProductAdds, byProductQuotes, byProductViews, bySeller, sellerContacts, clicks, daily });
 });
 app.get('/api/quotes', auth, (req, res) => {
   const { since } = range(req);

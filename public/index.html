@@ -1217,6 +1217,149 @@
   .pbx-t strong { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pbx-t small { font-size: 12.5px; color: var(--d-muted); }
   .pbx-g.warn .pbx-list { border-color: #F5C77E; background: #FFFBF2; }
+
+  /* ===== Loja v3: banners, fileiras por categoria, página do produto, voltar flutuante ===== */
+  .shop-content { display: flex; flex-direction: column; gap: 18px; }
+  .shop-meta[hidden] { display: none; }
+  .sb-row.one { grid-template-columns: 1fr; }
+  a.chip { display: inline-flex; align-items: center; text-decoration: none; }
+
+  /* cartão */
+  .pc-img { text-decoration: none; }
+  .pc-name a { color: inherit; text-decoration: none; }
+  .pc-name a::after { content: ''; }
+  .pc-off { position: absolute; top: 8px; right: 8px; padding: 3px 7px; border-radius: 8px; background: #E5484D; color: #fff; font-size: 12px; font-weight: 800; letter-spacing: -0.01em; }
+  .pc-off.big { top: 12px; right: 12px; padding: 5px 10px; font-size: 15px; border-radius: 10px; }
+  .pc-flag { position: absolute; left: 8px; top: 8px; display: inline-flex; align-items: center; gap: 3px; padding: 4px 8px 4px 6px; border-radius: 999px; font-size: 11px; font-weight: 800; color: #fff; }
+  .pc-flag .ms { font-size: 14px; }
+  .pc-flag.last { background: #FF6A00; box-shadow: 0 0 0 0 rgba(255, 106, 0, .6); animation: lastPulse 1.8s ease-out infinite; }
+  .pc-flag.out { background: #3A4659; padding-left: 8px; }
+  @keyframes lastPulse { 0% { box-shadow: 0 0 0 0 rgba(255, 106, 0, .55); } 70% { box-shadow: 0 0 0 8px rgba(255, 106, 0, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 106, 0, 0); } }
+  @media (prefers-reduced-motion: reduce) { .pc-flag.last { animation: none; } }
+  .pc.is-out .pc-img img { opacity: .45; filter: grayscale(1); }
+  .pc-add.off, .pc-add:disabled { background: var(--card-press); color: var(--muted) !important; cursor: default; }
+  .stepper button:disabled { opacity: .35; cursor: default; }
+
+  /* fileiras por categoria */
+  .cr { display: flex; flex-direction: column; gap: 10px; }
+  .cr-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .cr-head h3 { margin: 0; font-size: 18px; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); }
+  .cr-more { flex: none; display: inline-flex; align-items: center; gap: 2px; min-height: 40px; padding: 0 4px 0 10px; font-size: 14px; font-weight: 800; color: var(--cyan) !important; }
+  html.theme-light .cr-more { color: var(--icon) !important; }
+  .cr-more .ms { font-size: 20px; }
+  .cr-box { position: relative; }
+  .cr-track {
+    display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 10px) / 2.25); column-gap: 10px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 10px; overscroll-behavior-x: contain;
+    margin: 0 -10px; padding: 0 10px 4px; scrollbar-width: none;
+  }
+  .cr-track::-webkit-scrollbar { display: none; }
+  .cr-track > * { scroll-snap-align: start; min-width: 0; }
+  .cr-all { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px; border-radius: 14px; border: 1px dashed var(--line); background: var(--card); color: var(--ink) !important; text-align: center; }
+  .cr-all-ic { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--cyan); color: var(--on-accent); font-size: 24px; }
+  .cr-all strong { font-size: 15px; font-weight: 800; }
+  .cr-all small { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .cr-nav { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .cr-nav {
+      position: absolute; top: 34%; z-index: 2; width: 38px; height: 38px; display: grid; place-items: center;
+      border: 1px solid var(--line); border-radius: 50%; background: var(--sheet); color: var(--ink); font-size: 22px; cursor: pointer;
+      box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .5); opacity: 0; transition: opacity .15s ease;
+    }
+    .cr-nav.prev { left: -6px; } .cr-nav.next { right: -6px; }
+    .cr-box:hover .cr-nav { opacity: 1; }
+    .cr-all:hover { border-color: var(--cyan); }
+  }
+
+  /* banner de destaques */
+  .bnr { display: flex; flex-direction: column; gap: 8px; }
+  .bn-track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; column-gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 18px; }
+  .bn-track::-webkit-scrollbar { display: none; }
+  .bn {
+    scroll-snap-align: start; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: stretch; gap: 10px;
+    min-height: 168px; padding: 12px; border-radius: 18px; text-decoration: none;
+    background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan-press) 100%); color: var(--on-accent) !important;
+  }
+  .bn-txt { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 4px 0 2px 4px; }
+  .bn-tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px 4px 7px; border-radius: 999px; background: var(--on-accent); color: var(--cyan); font-size: 11px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; }
+  .bn-tag .ms { font-size: 15px; }
+  .bn-name { font-size: 16px; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .bn-price { display: flex; flex-direction: column; margin-top: auto; line-height: 1.1; }
+  .bn-price s { font-size: 12px; font-weight: 600; opacity: .75; }
+  .bn-price b { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  .bn-cta { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+  .bn-cta .ms { font-size: 16px; }
+  .bn-img { position: relative; display: grid; place-items: center; overflow: hidden; border-radius: 12px; background: #fff; color: #9FB4CC; font-size: 44px; }
+  .bn-img img { width: 100%; height: 100%; max-height: 150px; object-fit: contain; padding: 6px; }
+  .bn-off { position: absolute; top: 6px; right: 6px; padding: 3px 7px; border-radius: 8px; background: #E5484D; color: #fff; font-size: 12px; font-weight: 800; }
+  .bn-dots { display: flex; justify-content: center; gap: 6px; }
+  .bn-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: var(--line); cursor: pointer; transition: width .2s ease, background-color .2s ease; }
+  .bn-dots button[aria-current="true"] { width: 22px; background: var(--cyan); }
+  .sheet .bnr { margin-top: 2px; }
+
+  /* página do produto */
+  .pp { gap: 14px; }
+  .pp-img { position: relative; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; border-radius: 18px; background: #fff; color: #9FB4CC; font-size: 72px; }
+  .pp-img img { width: 100%; height: 100%; object-fit: contain; padding: 14px; }
+  .pp-info { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .pp-cat { display: inline-flex; align-items: center; gap: 2px; min-height: 32px; padding: 0 6px 0 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--icon) !important; }
+  .pp-cat .ms { font-size: 18px; }
+  .team-title.pp-name { margin: 0; text-align: left; font-size: 22px; line-height: 1.2; }
+  .pp-code { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .pp-alert { align-self: stretch; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: #FF6A00; color: #fff; animation: lastPulse 1.8s ease-out infinite; }
+  .pp-alert .ms { flex: none; font-size: 26px; }
+  .pp-alert span { display: flex; flex-direction: column; }
+  .pp-alert strong { font-size: 16px; font-weight: 800; }
+  .pp-alert small { font-size: 13px; font-weight: 600; opacity: .9; }
+  .pp-alert.out { background: #3A4659; animation: none; }
+  @media (prefers-reduced-motion: reduce) { .pp-alert { animation: none; } }
+  .pp-price { display: flex; flex-direction: column; line-height: 1.1; }
+  .pp-price s { font-size: 14px; font-weight: 600; color: var(--muted); }
+  .pp-price strong { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+  .pp-price .consult { font-size: 22px; }
+  .pp-save { padding: 4px 10px; border-radius: 8px; background: rgba(46, 204, 113, .16); color: #2ECC71; font-size: 13px; font-weight: 800; }
+  html.theme-light .pp-save { color: #12804A; }
+  .pp-ends { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .pp-ends .ms { font-size: 18px; }
+  .pp-desc { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
+  .pp-act { align-self: stretch; margin-top: 4px; }
+  .pp-act .pc-add { min-height: 54px; font-size: 16px; border-radius: 14px; }
+  .pp-act .stepper { min-height: 54px; border-radius: 14px; }
+  .pp-act .stepper button { width: 56px; height: 54px; }
+  .pp .btn-line { align-self: stretch; }
+
+  /* voltar flutuante */
+  .fback {
+    position: fixed; left: max(10px, calc(50% - 210px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 21;
+    height: 56px; min-width: 56px; padding: 0 18px 0 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border-radius: 16px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink) !important;
+    font-size: 15px; font-weight: 800; text-decoration: none; box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .65);
+  }
+  .fback .ms { font-size: 22px; }
+  .fback:active { transform: translateY(1px); }
+  .fback:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+  .cart-on .fback { padding: 0; width: 56px; }
+  .cart-on .fback .lbl { display: none; }
+  .has-fback .cart-bar { width: min(calc(100% - 86px), 354px); margin-left: 33px; }
+  .cell-stock { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .pp-name, .pc-name, .bn-name, .cl-body strong, .cr-head h3 { overflow-wrap: anywhere; }
+  .pp-info, .pp-info > * { max-width: 100%; min-width: 0; }
+  .bulk { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; min-height: 48px; padding: 6px 10px 6px 14px; border: 1px solid var(--d-line); border-radius: 12px; background: #fff; }
+  .bulk.on { position: sticky; top: 64px; z-index: 5; border-color: #1EB1E7; background: #EAF7FD; box-shadow: 0 10px 24px -18px rgba(6, 20, 51, .5); }
+  .bulk-all { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .bulk input[type="checkbox"], .tbl-ck input { width: 18px; height: 18px; accent-color: #1EB1E7; cursor: pointer; }
+  .bulk-act { display: flex; flex-wrap: wrap; gap: 8px; }
+  .d-btn.ghost { border-color: transparent; background: transparent; }
+  .d-btn.danger-solid { background: #D93636; border-color: #D93636; color: #fff; }
+  .d-btn.danger-solid:hover { background: #BF2C2C; }
+  .tbl-line { display: flex; align-items: stretch; border-top: 1px solid var(--d-line); }
+  .tbl-head + .tbl-line, .tbl > .tbl-line:first-child { border-top: 0; }
+  .tbl-line > .tbl-row { flex: 1; min-width: 0; border-top: 0 !important; }
+  .tbl-line.on, .tbl-line.on > .tbl-row { background: #F2FAFE; }
+  .tbl-ck { flex: none; width: 46px; display: grid; place-items: center; cursor: pointer; }
+  .tbl.sel .tbl-head { padding-left: 62px; }
+  .bulk-list { margin: 4px 0 0; padding: 10px 14px 10px 30px; max-height: 220px; overflow: auto; border: 1px solid var(--d-line); border-radius: 10px; background: #F7F9FC; font-size: 13.5px; line-height: 1.6; }
+  .bulk-list .more { list-style: none; margin-left: -16px; color: var(--d-muted); }
 </style>
 </head>
 <body>
@@ -1227,7 +1370,7 @@
 <script id="app-js">(function () {
   'use strict';
   var HEAD_META = "<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<title>Grupoepj | Vendas</title>\n<meta name=\"description\" content=\"Empresas, catálogos, vendedores e redes sociais da Grupoepj.\">\n<meta name=\"theme-color\" content=\"#0A1D4E\">\n<link href=\"/fonts/montserrat.css\" rel=\"stylesheet\">";
-  var ICONS = {"inventory_2": "M200-80q-33 0-56.5-23.5T120-160v-451q-18-11-29-28.5T80-680v-120q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v120q0 23-11 40.5T840-611v451q0 33-23.5 56.5T760-80H200Zm0-520v440h560v-440H200Zm-40-80h640v-120H160v120Zm240 280h160q17 0 28.5-11.5T600-440q0-17-11.5-28.5T560-480H400q-17 0-28.5 11.5T360-440q0 17 11.5 28.5T400-400Zm80 20Z", "home_repair_service": "M480-400ZM80-200v-360q0-33 23.5-56.5T160-640h120v-80q0-33 23.5-56.5T360-800h240q33 0 56.5 23.5T680-720v80h120q33 0 56.5 23.5T880-560v360q0 17-11.5 28.5T840-160H120q-17 0-28.5-11.5T80-200Zm240-160q0 17-11.5 28.5T280-320q-17 0-28.5-11.5T240-360h-80v120h640v-120h-80q0 17-11.5 28.5T680-320q-17 0-28.5-11.5T640-360H320ZM160-560v120h80q0-17 11.5-28.5T280-480q17 0 28.5 11.5T320-440h320q0-17 11.5-28.5T680-480q17 0 28.5 11.5T720-440h80v-120H160Zm200-80h240v-80H360v80Z", "event": "M580-240q-42 0-71-29t-29-71q0-42 29-71t71-29q42 0 71 29t29 71q0 42-29 71t-71 29ZM200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-40q0-17 11.5-28.5T280-880q17 0 28.5 11.5T320-840v40h320v-40q0-17 11.5-28.5T680-880q17 0 28.5 11.5T720-840v40h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z", "shopping_bag": "M240-80q-33 0-56.5-23.5T160-160v-480q0-33 23.5-56.5T240-720h80q0-66 47-113t113-47q66 0 113 47t47 113h80q33 0 56.5 23.5T800-640v480q0 33-23.5 56.5T720-80H240Zm0-80h480v-480h-80v80q0 17-11.5 28.5T600-520q-17 0-28.5-11.5T560-560v-80H400v80q0 17-11.5 28.5T360-520q-17 0-28.5-11.5T320-560v-80h-80v480Zm160-560h160q0-33-23.5-56.5T480-800q-33 0-56.5 23.5T400-720ZM240-160v-480 480Z", "language": "M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-155.5t86-127Q252-817 325-848.5T480-880q83 0 155.5 31.5t127 86q54.5 54.5 86 127T880-480q0 82-31.5 155t-86 127.5q-54.5 54.5-127 86T480-80Zm0-82q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z", "storefront": "M201-120q-33 0-56.5-23.5T121-200v-318q-23-21-35.5-54t-.5-72l42-136q8-26 28.5-43t47.5-17h556q27 0 47 16.5t29 43.5l42 136q12 39-.5 71T841-518v318q0 33-23.5 56.5T761-120H201Zm368-440q27 0 41-18.5t11-41.5l-22-140h-78v148q0 21 14 36.5t34 15.5Zm-180 0q23 0 37.5-15.5T441-612v-148h-78l-22 140q-4 24 10.5 42t37.5 18Zm-178 0q18 0 31.5-13t16.5-33l22-154h-78l-40 134q-6 20 6.5 43t41.5 23Zm540 0q29 0 42-23t6-43l-42-134h-76l22 154q3 20 16.5 33t31.5 13ZM201-200h560v-282q-5 2-6.5 2H751q-27 0-47.5-9T663-518q-18 18-41 28t-49 10q-27 0-50.5-10T481-518q-17 18-39.5 28T393-480q-29 0-52.5-10T299-518q-21 21-41.5 29.5T211-480h-4.5q-2.5 0-5.5-2v282Zm560 0H201h560Z", "call": "M798-120q-125 0-247-54.5T329-329Q229-429 174.5-551T120-798q0-18 12-30t30-12h162q14 0 25 9.5t13 22.5l26 140q2 16-1 27t-11 19l-97 98q20 37 47.5 71.5T387-386q31 31 65 57.5t72 48.5l94-94q9-9 23.5-13.5T670-390l138 28q14 4 23 14.5t9 23.5v162q0 18-12 30t-30 12ZM241-600l66-66-17-94h-89q5 41 14 81t26 79Zm358 358q39 17 79.5 27t81.5 13v-88l-94-19-67 67ZM241-600Zm358 358Z", "mail": "M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm640-480L501-453q-5 3-10.5 4.5T480-447q-5 0-10.5-1.5T459-453L160-640v400h640v-400ZM480-520l320-200H160l320 200ZM160-640v10-59 1-32 32-.5 58.5-10 400-400Z", "location_on": "M480-186q122-112 181-203.5T720-552q0-109-69.5-178.5T480-800q-101 0-170.5 69.5T240-552q0 71 59 162.5T480-186Zm0 79q-14 0-28-5t-25-15q-65-60-115-117t-83.5-110.5q-33.5-53.5-51-103T160-552q0-150 96.5-239T480-880q127 0 223.5 89T800-552q0 45-17.5 94.5t-51 103Q698-301 648-244T533-127q-11 10-25 15t-28 5Zm0-453Zm0 80q33 0 56.5-23.5T560-560q0-33-23.5-56.5T480-640q-33 0-56.5 23.5T400-560q0 33 23.5 56.5T480-480Z", "campaign": "M840-440h-80q-17 0-28.5-11.5T720-480q0-17 11.5-28.5T760-520h80q17 0 28.5 11.5T880-480q0 17-11.5 28.5T840-440ZM664-288q10-14 26-16t30 8l64 48q14 10 16 26t-8 30q-10 14-26 16t-30-8l-64-48q-14-10-16-26t8-30Zm120-424-64 48q-14 10-30 8t-26-16q-10-14-8-30t16-26l64-48q14-10 30-8t26 16q10 14 8 30t-16 26ZM200-360h-40q-33 0-56.5-23.5T80-440v-80q0-33 23.5-56.5T160-600h160l139-84q20-12 40.5 0t20.5 35v338q0 23-20.5 35t-40.5 0l-139-84h-40v120q0 17-11.5 28.5T240-200q-17 0-28.5-11.5T200-240v-120Zm240-22v-196l-98 58H160v80h182l98 58Zm120 36v-268q27 24 43.5 58.5T620-480q0 41-16.5 75.5T560-346ZM300-480Z", "description": "M360-240h240q17 0 28.5-11.5T640-280q0-17-11.5-28.5T600-320H360q-17 0-28.5 11.5T320-280q0 17 11.5 28.5T360-240Zm0-160h240q17 0 28.5-11.5T640-440q0-17-11.5-28.5T600-480H360q-17 0-28.5 11.5T320-440q0 17 11.5 28.5T360-400ZM240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h287q16 0 30.5 6t25.5 17l194 194q11 11 17 25.5t6 30.5v447q0 33-23.5 56.5T720-80H240Zm280-560v-160H240v640h480v-440H560q-17 0-28.5-11.5T520-640ZM240-800v200-200 640-640Z", "play_circle": "m426-330 195-125q14-9 14-25t-14-25L426-630q-15-10-30.5-1.5T380-605v250q0 18 15.5 26.5T426-330Zm54 250q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z", "support_agent": "M480-120q-17 0-28.5-11.5T440-160q0-17 11.5-28.5T480-200h280v-284q0-117-81.5-198.5T480-764q-117 0-198.5 81.5T200-484v204q0 17-11.5 28.5T160-240q-33 0-56.5-23.5T80-320v-80q0-21 10.5-39.5T120-469l3-53q8-68 39.5-126t79-101q47.5-43 109-67T480-840q68 0 129 24t109 66.5Q766-707 797-649t40 126l3 52q19 9 29.5 27t10.5 38v92q0 20-10.5 38T840-249v49q0 33-23.5 56.5T760-120H480ZM360-400q-17 0-28.5-11.5T320-440q0-17 11.5-28.5T360-480q17 0 28.5 11.5T400-440q0 17-11.5 28.5T360-400Zm240 0q-17 0-28.5-11.5T560-440q0-17 11.5-28.5T600-480q17 0 28.5 11.5T640-440q0 17-11.5 28.5T600-400Zm-359-62q-7-106 64-182t177-76q89 0 156.5 56.5T720-519q-91-1-167.5-49T435-698q-16 80-67.5 142.5T241-462Z", "info": "M480-280q17 0 28.5-11.5T520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280Zm0-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z", "star": "m354-287 126-76 126 77-33-144 111-96-146-13-58-136-58 135-146 13 111 97-33 143Zm126 18L314-169q-11 7-23 6t-21-8q-9-7-14-17.5t-2-23.5l44-189-147-127q-10-9-12.5-20.5T140-571q4-11 12-18t22-9l194-17 75-178q5-12 15.5-18t21.5-6q11 0 21.5 6t15.5 18l75 178 194 17q14 2 22 9t12 18q4 11 1.5 22.5T809-528L662-401l44 189q3 13-2 23.5T690-171q-9 7-21 8t-23-6L480-269Zm0-201Z", "link": "M280-280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h120q17 0 28.5 11.5T440-640q0 17-11.5 28.5T400-600H280q-50 0-85 35t-35 85q0 50 35 85t85 35h120q17 0 28.5 11.5T440-320q0 17-11.5 28.5T400-280H280Zm80-160q-17 0-28.5-11.5T320-480q0-17 11.5-28.5T360-520h240q17 0 28.5 11.5T640-480q0 17-11.5 28.5T600-440H360Zm200 160q-17 0-28.5-11.5T520-320q0-17 11.5-28.5T560-360h120q50 0 85-35t35-85q0-50-35-85t-85-35H560q-17 0-28.5-11.5T520-640q0-17 11.5-28.5T560-680h120q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H560Z", "chat": "m240-240-92 92q-19 19-43.5 8.5T80-177v-623q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H240Zm-34-80h594v-480H160v525l46-45Zm-46 0v-480 480Zm120-80h240q17 0 28.5-11.5T560-440q0-17-11.5-28.5T520-480H280q-17 0-28.5 11.5T240-440q0 17 11.5 28.5T280-400Zm0-120h400q17 0 28.5-11.5T720-560q0-17-11.5-28.5T680-600H280q-17 0-28.5 11.5T240-560q0 17 11.5 28.5T280-520Zm0-120h400q17 0 28.5-11.5T720-680q0-17-11.5-28.5T680-720H280q-17 0-28.5 11.5T240-680q0 17 11.5 28.5T280-640Z", "arrow_outward": "M640-624 284-268q-11 11-28 11t-28-11q-11-11-11-28t11-28l356-356H280q-17 0-28.5-11.5T240-720q0-17 11.5-28.5T280-760h400q17 0 28.5 11.5T720-720v400q0 17-11.5 28.5T680-280q-17 0-28.5-11.5T640-320v-304Z", "arrow_back": "m313-440 196 196q12 12 11.5 28T508-188q-12 11-28 11.5T452-188L188-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l264-264q11-11 27.5-11t28.5 11q12 12 12 28.5T508-715L313-520h447q17 0 28.5 11.5T800-480q0 17-11.5 28.5T760-440H313Z", "arrow_upward": "M440-647 244-451q-12 12-28 11.5T188-452q-11-12-11.5-28t11.5-28l264-264q6-6 13-8.5t15-2.5q8 0 15 2.5t13 8.5l264 264q11 11 11 27.5T772-452q-12 12-28.5 12T715-452L520-647v447q0 17-11.5 28.5T480-160q-17 0-28.5-11.5T440-200v-447Z", "arrow_downward": "M440-313v-447q0-17 11.5-28.5T480-800q17 0 28.5 11.5T520-760v447l196-196q12-12 28-11.5t28 12.5q11 12 11.5 28T772-452L508-188q-6 6-13 8.5t-15 2.5q-8 0-15-2.5t-13-8.5L188-452q-11-11-11-27.5t11-28.5q12-12 28.5-12t28.5 12l195 195Z", "delete": "M280-120q-33 0-56.5-23.5T200-200v-520q-17 0-28.5-11.5T160-760q0-17 11.5-28.5T200-800h160q0-17 11.5-28.5T400-840h160q17 0 28.5 11.5T600-800h160q17 0 28.5 11.5T800-760q0 17-11.5 28.5T760-720v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM400-280q17 0 28.5-11.5T440-320v-280q0-17-11.5-28.5T400-640q-17 0-28.5 11.5T360-600v280q0 17 11.5 28.5T400-280Zm160 0q17 0 28.5-11.5T600-320v-280q0-17-11.5-28.5T560-640q-17 0-28.5 11.5T520-600v280q0 17 11.5 28.5T560-280ZM280-720v520-520Z", "add": "M440-440H240q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h200v-200q0-17 11.5-28.5T480-760q17 0 28.5 11.5T520-720v200h200q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H520v200q0 17-11.5 28.5T480-200q-17 0-28.5-11.5T440-240v-200Z", "image": "M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0 0v-560 560Zm80-80h400q12 0 18-11t-2-21L586-459q-6-8-16-8t-16 8L450-320l-74-99q-6-8-16-8t-16 8l-80 107q-8 10-2 21t18 11Z", "check": "m382-354 339-339q12-12 28-12t28 12q12 12 12 28.5T777-636L410-268q-12 12-28 12t-28-12L182-440q-12-12-11.5-28.5T183-497q12-12 28.5-12t28.5 12l142 143Z", "close": "M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z", "undo": "M320-200q-17 0-28.5-11.5T280-240q0-17 11.5-28.5T320-280h244q63 0 109.5-40T720-420q0-60-46.5-100T564-560H312l76 76q11 11 11 28t-11 28q-11 11-28 11t-28-11L188-572q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l144-144q11-11 28-11t28 11q11 11 11 28t-11 28l-76 76h252q97 0 166.5 63T800-420q0 94-69.5 157T564-200H320Z", "visibility": "M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-134 0-244.5-72T61-462q-5-9-7.5-18.5T51-500q0-10 2.5-19.5T61-538q64-118 174.5-190T480-800q134 0 244.5 72T899-538q5 9 7.5 18.5T909-500q0 10-2.5 19.5T899-462q-64 118-174.5 190T480-200Zm0-300Zm0 220q113 0 207.5-59.5T832-500q-50-101-144.5-160.5T480-720q-113 0-207.5 59.5T128-500q50 101 144.5 160.5T480-280Z", "article": "M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0-560v560-560Zm120 480h200q17 0 28.5-11.5T560-320q0-17-11.5-28.5T520-360H320q-17 0-28.5 11.5T280-320q0 17 11.5 28.5T320-280Zm0-160h320q17 0 28.5-11.5T680-480q0-17-11.5-28.5T640-520H320q-17 0-28.5 11.5T280-480q0 17 11.5 28.5T320-440Zm0-160h320q17 0 28.5-11.5T680-640q0-17-11.5-28.5T640-680H320q-17 0-28.5 11.5T280-640q0 17 11.5 28.5T320-600Z", "construction": "M714-162 537-339l84-84 177 177q17 17 17 42t-17 42q-17 17-42 17t-42-17Zm-552 0q-17-17-17-42t17-42l234-234-68-68q-11 11-28 11t-28-11l-23-23v90q0 14-12 19t-22-5L106-576q-10-10-5-22t19-12h90l-22-22q-12-12-12-28t12-28l114-114q20-20 43-29t47-9q20 0 37.5 6t34.5 18q8 5 8.5 14t-6.5 16l-76 76 22 22q11 11 11 28t-11 28l68 68 90-90q-4-11-6.5-23t-2.5-24q0-59 40.5-99.5T701-841q8 0 15 .5t14 2.5q9 3 11.5 12.5T737-809l-65 65q-6 6-6 14t6 14l44 44q6 6 14 6t14-6l65-65q7-7 16.5-5t12.5 12q2 7 2.5 14t.5 15q0 59-40.5 99.5T701-561q-12 0-24-2t-23-7L246-162q-17 17-42 17t-42-17Z", "sell": "M856-390 570-104q-12 12-27 18t-30 6q-15 0-30-6t-27-18L103-457q-11-11-17-25.5T80-513v-287q0-33 23.5-56.5T160-880h287q16 0 31 6.5t26 17.5l352 353q12 12 17.5 27t5.5 30q0 15-5.5 29.5T856-390ZM513-160l286-286-353-354H160v286l353 354ZM260-640q25 0 42.5-17.5T320-700q0-25-17.5-42.5T260-760q-25 0-42.5 17.5T200-700q0 25 17.5 42.5T260-640Zm220 160Z", "remove": "M240-440q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h480q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H240Z", "shopping_cart": "M280-80q-33 0-56.5-23.5T200-160q0-33 23.5-56.5T280-240q33 0 56.5 23.5T360-160q0 33-23.5 56.5T280-80Zm400 0q-33 0-56.5-23.5T600-160q0-33 23.5-56.5T680-240q33 0 56.5 23.5T760-160q0 33-23.5 56.5T680-80ZM246-720l96 200h280l110-200H246Zm-38-80h590q23 0 35 20.5t1 41.5L692-482q-11 20-29.5 31T622-440H324l-44 80h440q17 0 28.5 11.5T760-320q0 17-11.5 28.5T720-280H280q-45 0-68-39.5t-2-78.5l54-98-144-304H80q-17 0-28.5-11.5T40-840q0-17 11.5-28.5T80-880h65q11 0 21 6t15 17l27 57Zm134 280h280-280Z", "home": "M240-200h120v-200q0-17 11.5-28.5T400-440h160q17 0 28.5 11.5T600-400v200h120v-360L480-740 240-560v360Zm-80 0v-360q0-19 8.5-36t23.5-28l240-180q21-16 48-16t48 16l240 180q15 11 23.5 28t8.5 36v360q0 33-23.5 56.5T720-120H560q-17 0-28.5-11.5T520-160v-200h-80v200q0 17-11.5 28.5T400-120H240q-33 0-56.5-23.5T160-200Zm320-270Z", "chevron_right": "M504-480 348-636q-11-11-11-28t11-28q11-11 28-11t28 11l184 184q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L404-268q-11 11-28 11t-28-11q-11-11-11-28t11-28l156-156Z", "content_copy": "M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-520q0-17 11.5-28.5T160-720q17 0 28.5 11.5T200-680v520h400q17 0 28.5 11.5T640-120q0 17-11.5 28.5T600-80H200Zm160-240v-480 480Z", "tune": "M480-120q-17 0-28.5-11.5T440-160v-160q0-17 11.5-28.5T480-360q17 0 28.5 11.5T520-320v40h280q17 0 28.5 11.5T840-240q0 17-11.5 28.5T800-200H520v40q0 17-11.5 28.5T480-120Zm-320-80q-17 0-28.5-11.5T120-240q0-17 11.5-28.5T160-280h160q17 0 28.5 11.5T360-240q0 17-11.5 28.5T320-200H160Zm160-160q-17 0-28.5-11.5T280-400v-40H160q-17 0-28.5-11.5T120-480q0-17 11.5-28.5T160-520h120v-40q0-17 11.5-28.5T320-600q17 0 28.5 11.5T360-560v160q0 17-11.5 28.5T320-360Zm160-80q-17 0-28.5-11.5T440-480q0-17 11.5-28.5T480-520h320q17 0 28.5 11.5T840-480q0 17-11.5 28.5T800-440H480Zm160-160q-17 0-28.5-11.5T600-640v-160q0-17 11.5-28.5T640-840q17 0 28.5 11.5T680-800v40h120q17 0 28.5 11.5T840-720q0 17-11.5 28.5T800-680H680v40q0 17-11.5 28.5T640-600Zm-480-80q-17 0-28.5-11.5T120-720q0-17 11.5-28.5T160-760h320q17 0 28.5 11.5T520-720q0 17-11.5 28.5T480-680H160Z", "swap_vert": "M360-440q-17 0-28.5-11.5T320-480v-247l-75 75q-11 11-27.5 11T189-652q-12-12-12-28.5t12-28.5l143-143q6-6 13-8.5t15-2.5q8 0 15 2.5t13 8.5l144 144q12 12 11.5 28T531-652q-12 11-28 11.5T475-652l-75-75v247q0 17-11.5 28.5T360-440ZM600-97q-8 0-15-2.5t-13-8.5L428-252q-12-12-11.5-28t12.5-28q12-11 28-11.5t28 11.5l75 75v-247q0-17 11.5-28.5T600-520q17 0 28.5 11.5T640-480v247l75-75q11-11 27.5-11t28.5 11q12 12 12 28.5T771-251L628-108q-6 6-13 8.5T600-97Z", "search": "M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z", "dashboard": "M520-640v-160q0-17 11.5-28.5T560-840h240q17 0 28.5 11.5T840-800v160q0 17-11.5 28.5T800-600H560q-17 0-28.5-11.5T520-640ZM120-480v-320q0-17 11.5-28.5T160-840h240q17 0 28.5 11.5T440-800v320q0 17-11.5 28.5T400-440H160q-17 0-28.5-11.5T120-480Zm400 320v-320q0-17 11.5-28.5T560-520h240q17 0 28.5 11.5T840-480v320q0 17-11.5 28.5T800-120H560q-17 0-28.5-11.5T520-160Zm-400 0v-160q0-17 11.5-28.5T160-360h240q17 0 28.5 11.5T440-320v160q0 17-11.5 28.5T400-120H160q-17 0-28.5-11.5T120-160Zm80-360h160v-240H200v240Zm400 320h160v-240H600v240Zm0-480h160v-80H600v80ZM200-200h160v-80H200v80Zm160-320Zm240-160Zm0 240ZM360-280Z", "category": "m297-581 149-243q6-10 15-14.5t19-4.5q10 0 19 4.5t15 14.5l149 243q6 10 6 21t-5 20q-5 9-14 14.5t-21 5.5H331q-12 0-21-5.5T296-540q-5-9-5-20t6-21ZM700-80q-75 0-127.5-52.5T520-260q0-75 52.5-127.5T700-440q75 0 127.5 52.5T880-260q0 75-52.5 127.5T700-80Zm-580-60v-240q0-17 11.5-28.5T160-420h240q17 0 28.5 11.5T440-380v240q0 17-11.5 28.5T400-100H160q-17 0-28.5-11.5T120-140Zm580-20q42 0 71-29t29-71q0-42-29-71t-71-29q-42 0-71 29t-29 71q0 42 29 71t71 29Zm-500-20h160v-160H200v160Zm202-420h156l-78-126-78 126Zm78 0ZM360-340Zm340 80Z", "menu": "M160-240q-17 0-28.5-11.5T120-280q0-17 11.5-28.5T160-320h640q17 0 28.5 11.5T840-280q0 17-11.5 28.5T800-240H160Zm0-200q-17 0-28.5-11.5T120-480q0-17 11.5-28.5T160-520h640q17 0 28.5 11.5T840-480q0 17-11.5 28.5T800-440H160Zm0-200q-17 0-28.5-11.5T120-680q0-17 11.5-28.5T160-720h640q17 0 28.5 11.5T840-680q0 17-11.5 28.5T800-640H160Z", "schedule": "M520-496v-144q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640v159q0 8 3 15.5t9 13.5l132 132q11 11 28 11t28-11q11-11 11-28t-11-28L520-496ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-400Zm0 320q133 0 226.5-93.5T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160Z", "upload_file": "M440-367v127q0 17 11.5 28.5T480-200q17 0 28.5-11.5T520-240v-127l36 36q6 6 13.5 9t15 2.5q7.5-.5 14.5-3.5t13-9q11-12 11.5-28T612-388L508-492q-6-6-13-8.5t-15-2.5q-8 0-15 2.5t-13 8.5L348-388q-12 12-11.5 28t12.5 28q12 11 28 11.5t28-11.5l35-35ZM240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h287q16 0 30.5 6t25.5 17l194 194q11 11 17 25.5t6 30.5v447q0 33-23.5 56.5T720-80H240Zm280-560v-160H240v640h480v-440H560q-17 0-28.5-11.5T520-640ZM240-800v200-200 640-640Z", "edit": "M200-200h57l391-391-57-57-391 391v57Zm-40 80q-17 0-28.5-11.5T120-160v-97q0-16 6-30.5t17-25.5l505-504q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L313-143q-11 11-25.5 17t-30.5 6h-97Zm600-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z", "open_in_new": "M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h240q17 0 28.5 11.5T480-800q0 17-11.5 28.5T440-760H200v560h560v-240q0-17 11.5-28.5T800-480q17 0 28.5 11.5T840-440v240q0 33-23.5 56.5T760-120H200Zm560-584L416-360q-11 11-28 11t-28-11q-11-11-11-28t11-28l344-344H600q-17 0-28.5-11.5T560-800q0-17 11.5-28.5T600-840h200q17 0 28.5 11.5T840-800v200q0 17-11.5 28.5T800-560q-17 0-28.5-11.5T760-600v-104Z", "palette": "M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 32.5-156t88-127Q256-817 330-848.5T488-880q80 0 151 27.5t124.5 76q53.5 48.5 85 115T880-518q0 115-70 176.5T640-280h-74q-9 0-12.5 5t-3.5 11q0 12 15 34.5t15 51.5q0 50-27.5 74T480-80Zm0-400Zm-220 40q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm120-160q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm200 0q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm120 160q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17ZM480-160q9 0 14.5-5t5.5-13q0-14-15-33t-15-57q0-42 29-67t71-25h70q66 0 113-38.5T800-518q0-121-92.5-201.5T488-800q-136 0-232 93t-96 227q0 133 93.5 226.5T480-160Z", "web": "M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm0-80h420v-140H160v140Zm500 0h140v-360H660v360ZM160-460h420v-140H160v140Z", "title": "M420-680H260q-25 0-42.5-17.5T200-740q0-25 17.5-42.5T260-800h440q25 0 42.5 17.5T760-740q0 25-17.5 42.5T700-680H540v460q0 25-17.5 42.5T480-160q-25 0-42.5-17.5T420-220v-460Z", "expand_more": "M480-362q-8 0-15-2.5t-13-8.5L268-557q-11-11-11-28t11-28q11-11 28-11t28 11l156 156 156-156q11-11 28-11t28 11q11 11 11 28t-11 28L508-373q-6 6-13 8.5t-15 2.5Z", "group": "M40-272q0-34 17.5-62.5T104-378q62-31 126-46.5T360-440q66 0 130 15.5T616-378q29 15 46.5 43.5T680-272v32q0 33-23.5 56.5T600-160H120q-33 0-56.5-23.5T40-240v-32Zm800 112H738q11-18 16.5-38.5T760-240v-40q0-44-24.5-84.5T666-434q51 6 96 20.5t84 35.5q36 20 55 44.5t19 53.5v40q0 33-23.5 56.5T840-160ZM360-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47Zm400-160q0 66-47 113t-113 47q-11 0-28-2.5t-28-5.5q27-32 41.5-71t14.5-81q0-42-14.5-81T544-792q14-5 28-6.5t28-1.5q66 0 113 47t47 113ZM120-240h480v-32q0-11-5.5-20T580-306q-54-27-109-40.5T360-360q-56 0-111 13.5T140-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T440-640q0-33-23.5-56.5T360-720q-33 0-56.5 23.5T280-640q0 33 23.5 56.5T360-560Zm0 320Zm0-400Z", "download": "M480-337q-8 0-15-2.5t-13-8.5L308-492q-12-12-11.5-28t11.5-28q12-12 28.5-12.5T365-549l75 75v-286q0-17 11.5-28.5T480-800q17 0 28.5 11.5T520-760v286l75-75q12-12 28.5-11.5T652-548q11 12 11.5 28T652-492L508-348q-6 6-13 8.5t-15 2.5ZM240-160q-33 0-56.5-23.5T160-240v-80q0-17 11.5-28.5T200-360q17 0 28.5 11.5T240-320v80h480v-80q0-17 11.5-28.5T760-360q17 0 28.5 11.5T800-320v80q0 33-23.5 56.5T720-160H240Z", "lock": "M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z", "person_add": "M720-520h-80q-17 0-28.5-11.5T600-560q0-17 11.5-28.5T640-600h80v-80q0-17 11.5-28.5T760-720q17 0 28.5 11.5T800-680v80h80q17 0 28.5 11.5T920-560q0 17-11.5 28.5T880-520h-80v80q0 17-11.5 28.5T760-400q-17 0-28.5-11.5T720-440v-80Zm-360 40q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM40-240v-32q0-34 17.5-62.5T104-378q62-31 126-46.5T360-440q66 0 130 15.5T616-378q29 15 46.5 43.5T680-272v32q0 33-23.5 56.5T600-160H120q-33 0-56.5-23.5T40-240Zm80 0h480v-32q0-11-5.5-20T580-306q-54-27-109-40.5T360-360q-56 0-111 13.5T140-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T440-640q0-33-23.5-56.5T360-720q-33 0-56.5 23.5T280-640q0 33 23.5 56.5T360-560Zm0-80Zm0 400Z", "logout": "M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h240q17 0 28.5 11.5T480-800q0 17-11.5 28.5T440-760H200v560h240q17 0 28.5 11.5T480-160q0 17-11.5 28.5T440-120H200Zm487-320H400q-17 0-28.5-11.5T360-480q0-17 11.5-28.5T400-520h287l-75-75q-11-11-11-27t11-28q11-12 28-12.5t29 11.5l143 143q12 12 12 28t-12 28L669-309q-12 12-28.5 11.5T612-310q-11-12-10.5-28.5T613-366l74-74Z", "history": "M480-120q-126 0-223-76.5T131-392q-4-15 6-27.5t27-14.5q16-2 29 6t18 24q24 90 99 147t170 57q117 0 198.5-81.5T760-480q0-117-81.5-198.5T480-760q-69 0-129 32t-101 88h70q17 0 28.5 11.5T360-600q0 17-11.5 28.5T320-560H160q-17 0-28.5-11.5T120-600v-160q0-17 11.5-28.5T160-800q17 0 28.5 11.5T200-760v54q51-64 124.5-99T480-840q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-480q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-120Zm40-376 100 100q11 11 11 28t-11 28q-11 11-28 11t-28-11L452-452q-6-6-9-13.5t-3-15.5v-159q0-17 11.5-28.5T480-680q17 0 28.5 11.5T520-640v144Z", "receipt_long": "M240-80q-50 0-85-35t-35-85v-80q0-17 11.5-28.5T160-320h80v-536q0-7 6-9.5t11 2.5l29 29q6 6 14 6t14-6l32-32q6-6 14-6t14 6l32 32q6 6 14 6t14-6l32-32q6-6 14-6t14 6l32 32q6 6 14 6t14-6l32-32q6-6 14-6t14 6l32 32q6 6 14 6t14-6l32-32q6-6 14-6t14 6l32 32q6 6 14 6t14-6l29-29q5-5 11-2.5t6 9.5v656q0 50-35 85t-85 35H240Zm480-80q17 0 28.5-11.5T760-200v-560H320v440h320q17 0 28.5 11.5T680-280v80q0 17 11.5 28.5T720-160ZM400-680h160q17 0 28.5 11.5T600-640q0 17-11.5 28.5T560-600H400q-17 0-28.5-11.5T360-640q0-17 11.5-28.5T400-680Zm0 120h160q17 0 28.5 11.5T600-520q0 17-11.5 28.5T560-480H400q-17 0-28.5-11.5T360-520q0-17 11.5-28.5T400-560Zm280-40q-17 0-28.5-11.5T640-640q0-17 11.5-28.5T680-680q17 0 28.5 11.5T720-640q0 17-11.5 28.5T680-600Zm0 120q-17 0-28.5-11.5T640-520q0-17 11.5-28.5T680-560q17 0 28.5 11.5T720-520q0 17-11.5 28.5T680-480ZM240-160h360v-80H200v40q0 17 11.5 28.5T240-160Zm-40 0v-80 80Z", "bar_chart": "M680-160q-17 0-28.5-11.5T640-200v-200q0-17 11.5-28.5T680-440h80q17 0 28.5 11.5T800-400v200q0 17-11.5 28.5T760-160h-80Zm-240 0q-17 0-28.5-11.5T400-200v-560q0-17 11.5-28.5T440-800h80q17 0 28.5 11.5T560-760v560q0 17-11.5 28.5T520-160h-80Zm-240 0q-17 0-28.5-11.5T160-200v-360q0-17 11.5-28.5T200-600h80q17 0 28.5 11.5T320-560v360q0 17-11.5 28.5T280-160h-80Z"};
+  var ICONS = {"chevron_left": "m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z", "arrow_forward": "M686-450H190q-13 0-21.5-8.5T160-480q0-13 8.5-21.5T190-510h496L459-737q-9-9-9-21t9-21q9-9 21-9t21 9l278 278q5 5 7 10t2 11q0 6-2 11t-7 10L501-181q-9 9-21 9t-21-9q-9-9-9-21t9-21l227-227Z", "local_fire_department": "M253-173q-93-93-93-227 0-116 71.5-225T428-811q17-11 34.5-.5T480-780v72q0 34 23.5 57t57.5 23q18 0 33.5-7.5T622-658q8-9 18-12.5t19 2.5q66 45 103.5 116T800-400q0 134-93 227T480-80q-134 0-227-93Zm-33-227q0 63 28.5 118.5T328-189q-4-12-6-24.5t-2-24.5q0-32 12-60t35-51l113-111 113 111q23 23 35 51t12 60q0 12-2 24.5t-6 24.5q51-37 79.5-92.5T740-400q0-54-23-105.5T651-600q-21 15-44 23.5t-46 8.5q-61 0-101-41.5T420-714v-20q-92 66-146 156.5T220-400Zm260 24-71 70q-14 14-21.5 31t-7.5 37q0 41 29 69.5t71 28.5q42 0 71-28.5t29-69.5q0-20-7.5-37T551-306l-71-70Z", "trending_up": "M102-252q-9-9-9-21.5t9-21.5l228-227q16.93-17 41.97-17Q397-539 414-522l125 125 241-241h-97q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h167q12.75 0 21.38 8.62Q880-680.75 880-668v167q0 12-8.27 21t-20.5 9Q839-471 830-480t-9-21v-93L580-354q-16.93 17-41.97 17Q513-337 496-354L371-478 145-252q-9 9-21.5 9t-21.5-9Z", "percent": "M289.9-540q-53.9 0-91.9-38.1-38-38.1-38-92t38.1-91.9q38.1-38 92-38t91.9 38.1q38 38.1 38 92T381.9-578q-38.1 38-92 38Zm-.02-60q29.12 0 49.62-20.38 20.5-20.38 20.5-49.5t-20.38-49.62q-20.38-20.5-49.5-20.5t-49.62 20.38q-20.5 20.38-20.5 49.5t20.38 49.62q20.38 20.5 49.5 20.5ZM669.9-160q-53.9 0-91.9-38.1-38-38.1-38-92t38.1-91.9q38.1-38 92-38t91.9 38.1q38 38.1 38 92T761.9-198q-38.1 38-92 38Zm49.6-80.38q20.5-20.38 20.5-49.5t-20.38-49.62q-20.38-20.5-49.5-20.5t-49.62 20.38q-20.5 20.38-20.5 49.5t20.38 49.62q20.38 20.5 49.5 20.5t49.62-20.38ZM172-202q0-12 9-21l556-556q9-9 21-9t21 9q9 9 9 21t-9 21L223-181q-9 9-21 9t-21-9q-9-9-9-21Z", "pause": "M585-200q-24.75 0-42.37-17.63Q525-235.25 525-260v-440q0-24.75 17.63-42.38Q560.25-760 585-760h115q24.75 0 42.38 17.62Q760-724.75 760-700v440q0 24.75-17.62 42.37Q724.75-200 700-200H585Zm-325 0q-24.75 0-42.37-17.63Q200-235.25 200-260v-440q0-24.75 17.63-42.38Q235.25-760 260-760h115q24.75 0 42.38 17.62Q435-724.75 435-700v440q0 24.75-17.62 42.37Q399.75-200 375-200H260Zm325-60h115v-440H585v440Zm-325 0h115v-440H260v440Zm0-440v440-440Zm325 0v440-440Z", "play_arrow": "M320-258v-450q0-14 9-22t21-8q4 0 8 1t8 3l354 226q7 5 10.5 11t3.5 14q0 8-3.5 14T720-458L366-232q-4 2-8 3t-8 1q-12 0-21-8t-9-22Zm60-225Zm0 171 269-171-269-171v342Z", "inventory_2": "M200-80q-33 0-56.5-23.5T120-160v-451q-18-11-29-28.5T80-680v-120q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v120q0 23-11 40.5T840-611v451q0 33-23.5 56.5T760-80H200Zm0-520v440h560v-440H200Zm-40-80h640v-120H160v120Zm240 280h160q17 0 28.5-11.5T600-440q0-17-11.5-28.5T560-480H400q-17 0-28.5 11.5T360-440q0 17 11.5 28.5T400-400Zm80 20Z", "home_repair_service": "M480-400ZM80-200v-360q0-33 23.5-56.5T160-640h120v-80q0-33 23.5-56.5T360-800h240q33 0 56.5 23.5T680-720v80h120q33 0 56.5 23.5T880-560v360q0 17-11.5 28.5T840-160H120q-17 0-28.5-11.5T80-200Zm240-160q0 17-11.5 28.5T280-320q-17 0-28.5-11.5T240-360h-80v120h640v-120h-80q0 17-11.5 28.5T680-320q-17 0-28.5-11.5T640-360H320ZM160-560v120h80q0-17 11.5-28.5T280-480q17 0 28.5 11.5T320-440h320q0-17 11.5-28.5T680-480q17 0 28.5 11.5T720-440h80v-120H160Zm200-80h240v-80H360v80Z", "event": "M580-240q-42 0-71-29t-29-71q0-42 29-71t71-29q42 0 71 29t29 71q0 42-29 71t-71 29ZM200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-40q0-17 11.5-28.5T280-880q17 0 28.5 11.5T320-840v40h320v-40q0-17 11.5-28.5T680-880q17 0 28.5 11.5T720-840v40h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z", "shopping_bag": "M240-80q-33 0-56.5-23.5T160-160v-480q0-33 23.5-56.5T240-720h80q0-66 47-113t113-47q66 0 113 47t47 113h80q33 0 56.5 23.5T800-640v480q0 33-23.5 56.5T720-80H240Zm0-80h480v-480h-80v80q0 17-11.5 28.5T600-520q-17 0-28.5-11.5T560-560v-80H400v80q0 17-11.5 28.5T360-520q-17 0-28.5-11.5T320-560v-80h-80v480Zm160-560h160q0-33-23.5-56.5T480-800q-33 0-56.5 23.5T400-720ZM240-160v-480 480Z", "language": "M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-155.5t86-127Q252-817 325-848.5T480-880q83 0 155.5 31.5t127 86q54.5 54.5 86 127T880-480q0 82-31.5 155t-86 127.5q-54.5 54.5-127 86T480-80Zm0-82q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z", "storefront": "M201-120q-33 0-56.5-23.5T121-200v-318q-23-21-35.5-54t-.5-72l42-136q8-26 28.5-43t47.5-17h556q27 0 47 16.5t29 43.5l42 136q12 39-.5 71T841-518v318q0 33-23.5 56.5T761-120H201Zm368-440q27 0 41-18.5t11-41.5l-22-140h-78v148q0 21 14 36.5t34 15.5Zm-180 0q23 0 37.5-15.5T441-612v-148h-78l-22 140q-4 24 10.5 42t37.5 18Zm-178 0q18 0 31.5-13t16.5-33l22-154h-78l-40 134q-6 20 6.5 43t41.5 23Zm540 0q29 0 42-23t6-43l-42-134h-76l22 154q3 20 16.5 33t31.5 13ZM201-200h560v-282q-5 2-6.5 2H751q-27 0-47.5-9T663-518q-18 18-41 28t-49 10q-27 0-50.5-10T481-518q-17 18-39.5 28T393-480q-29 0-52.5-10T299-518q-21 21-41.5 29.5T211-480h-4.5q-2.5 0-5.5-2v282Zm560 0H201h560Z", "call": "M798-120q-125 0-247-54.5T329-329Q229-429 174.5-551T120-798q0-18 12-30t30-12h162q14 0 25 9.5t13 22.5l26 140q2 16-1 27t-11 19l-97 98q20 37 47.5 71.5T387-386q31 31 65 57.5t72 48.5l94-94q9-9 23.5-13.5T670-390l138 28q14 4 23 14.5t9 23.5v162q0 18-12 30t-30 12ZM241-600l66-66-17-94h-89q5 41 14 81t26 79Zm358 358q39 17 79.5 27t81.5 13v-88l-94-19-67 67ZM241-600Zm358 358Z", "mail": "M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm640-480L501-453q-5 3-10.5 4.5T480-447q-5 0-10.5-1.5T459-453L160-640v400h640v-400ZM480-520l320-200H160l320 200ZM160-640v10-59 1-32 32-.5 58.5-10 400-400Z", "location_on": "M480-186q122-112 181-203.5T720-552q0-109-69.5-178.5T480-800q-101 0-170.5 69.5T240-552q0 71 59 162.5T480-186Zm0 79q-14 0-28-5t-25-15q-65-60-115-117t-83.5-110.5q-33.5-53.5-51-103T160-552q0-150 96.5-239T480-880q127 0 223.5 89T800-552q0 45-17.5 94.5t-51 103Q698-301 648-244T533-127q-11 10-25 15t-28 5Zm0-453Zm0 80q33 0 56.5-23.5T560-560q0-33-23.5-56.5T480-640q-33 0-56.5 23.5T400-560q0 33 23.5 56.5T480-480Z", "campaign": "M840-440h-80q-17 0-28.5-11.5T720-480q0-17 11.5-28.5T760-520h80q17 0 28.5 11.5T880-480q0 17-11.5 28.5T840-440ZM664-288q10-14 26-16t30 8l64 48q14 10 16 26t-8 30q-10 14-26 16t-30-8l-64-48q-14-10-16-26t8-30Zm120-424-64 48q-14 10-30 8t-26-16q-10-14-8-30t16-26l64-48q14-10 30-8t26 16q10 14 8 30t-16 26ZM200-360h-40q-33 0-56.5-23.5T80-440v-80q0-33 23.5-56.5T160-600h160l139-84q20-12 40.5 0t20.5 35v338q0 23-20.5 35t-40.5 0l-139-84h-40v120q0 17-11.5 28.5T240-200q-17 0-28.5-11.5T200-240v-120Zm240-22v-196l-98 58H160v80h182l98 58Zm120 36v-268q27 24 43.5 58.5T620-480q0 41-16.5 75.5T560-346ZM300-480Z", "description": "M360-240h240q17 0 28.5-11.5T640-280q0-17-11.5-28.5T600-320H360q-17 0-28.5 11.5T320-280q0 17 11.5 28.5T360-240Zm0-160h240q17 0 28.5-11.5T640-440q0-17-11.5-28.5T600-480H360q-17 0-28.5 11.5T320-440q0 17 11.5 28.5T360-400ZM240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h287q16 0 30.5 6t25.5 17l194 194q11 11 17 25.5t6 30.5v447q0 33-23.5 56.5T720-80H240Zm280-560v-160H240v640h480v-440H560q-17 0-28.5-11.5T520-640ZM240-800v200-200 640-640Z", "play_circle": "m426-330 195-125q14-9 14-25t-14-25L426-630q-15-10-30.5-1.5T380-605v250q0 18 15.5 26.5T426-330Zm54 250q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z", "support_agent": "M480-120q-17 0-28.5-11.5T440-160q0-17 11.5-28.5T480-200h280v-284q0-117-81.5-198.5T480-764q-117 0-198.5 81.5T200-484v204q0 17-11.5 28.5T160-240q-33 0-56.5-23.5T80-320v-80q0-21 10.5-39.5T120-469l3-53q8-68 39.5-126t79-101q47.5-43 109-67T480-840q68 0 129 24t109 66.5Q766-707 797-649t40 126l3 52q19 9 29.5 27t10.5 38v92q0 20-10.5 38T840-249v49q0 33-23.5 56.5T760-120H480ZM360-400q-17 0-28.5-11.5T320-440q0-17 11.5-28.5T360-480q17 0 28.5 11.5T400-440q0 17-11.5 28.5T360-400Zm240 0q-17 0-28.5-11.5T560-440q0-17 11.5-28.5T600-480q17 0 28.5 11.5T640-440q0 17-11.5 28.5T600-400Zm-359-62q-7-106 64-182t177-76q89 0 156.5 56.5T720-519q-91-1-167.5-49T435-698q-16 80-67.5 142.5T241-462Z", "info": "M480-280q17 0 28.5-11.5T520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280Zm0-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z", "star": "m354-287 126-76 126 77-33-144 111-96-146-13-58-136-58 135-146 13 111 97-33 143Zm126 18L314-169q-11 7-23 6t-21-8q-9-7-14-17.5t-2-23.5l44-189-147-127q-10-9-12.5-20.5T140-571q4-11 12-18t22-9l194-17 75-178q5-12 15.5-18t21.5-6q11 0 21.5 6t15.5 18l75 178 194 17q14 2 22 9t12 18q4 11 1.5 22.5T809-528L662-401l44 189q3 13-2 23.5T690-171q-9 7-21 8t-23-6L480-269Zm0-201Z", "link": "M280-280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h120q17 0 28.5 11.5T440-640q0 17-11.5 28.5T400-600H280q-50 0-85 35t-35 85q0 50 35 85t85 35h120q17 0 28.5 11.5T440-320q0 17-11.5 28.5T400-280H280Zm80-160q-17 0-28.5-11.5T320-480q0-17 11.5-28.5T360-520h240q17 0 28.5 11.5T640-480q0 17-11.5 28.5T600-440H360Zm200 160q-17 0-28.5-11.5T520-320q0-17 11.5-28.5T560-360h120q50 0 85-35t35-85q0-50-35-85t-85-35H560q-17 0-28.5-11.5T520-640q0-17 11.5-28.5T560-680h120q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H560Z", "chat": "m240-240-92 92q-19 19-43.5 8.5T80-177v-623q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H240Zm-34-80h594v-480H160v525l46-45Zm-46 0v-480 480Zm120-80h240q17 0 28.5-11.5T560-440q0-17-11.5-28.5T520-480H280q-17 0-28.5 11.5T240-440q0 17 11.5 28.5T280-400Zm0-120h400q17 0 28.5-11.5T720-560q0-17-11.5-28.5T680-600H280q-17 0-28.5 11.5T240-560q0 17 11.5 28.5T280-520Zm0-120h400q17 0 28.5-11.5T720-680q0-17-11.5-28.5T680-720H280q-17 0-28.5 11.5T240-680q0 17 11.5 28.5T280-640Z", "arrow_outward": "M640-624 284-268q-11 11-28 11t-28-11q-11-11-11-28t11-28l356-356H280q-17 0-28.5-11.5T240-720q0-17 11.5-28.5T280-760h400q17 0 28.5 11.5T720-720v400q0 17-11.5 28.5T680-280q-17 0-28.5-11.5T640-320v-304Z", "arrow_back": "m313-440 196 196q12 12 11.5 28T508-188q-12 11-28 11.5T452-188L188-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l264-264q11-11 27.5-11t28.5 11q12 12 12 28.5T508-715L313-520h447q17 0 28.5 11.5T800-480q0 17-11.5 28.5T760-440H313Z", "arrow_upward": "M440-647 244-451q-12 12-28 11.5T188-452q-11-12-11.5-28t11.5-28l264-264q6-6 13-8.5t15-2.5q8 0 15 2.5t13 8.5l264 264q11 11 11 27.5T772-452q-12 12-28.5 12T715-452L520-647v447q0 17-11.5 28.5T480-160q-17 0-28.5-11.5T440-200v-447Z", "arrow_downward": "M440-313v-447q0-17 11.5-28.5T480-800q17 0 28.5 11.5T520-760v447l196-196q12-12 28-11.5t28 12.5q11 12 11.5 28T772-452L508-188q-6 6-13 8.5t-15 2.5q-8 0-15-2.5t-13-8.5L188-452q-11-11-11-27.5t11-28.5q12-12 28.5-12t28.5 12l195 195Z", "delete": "M280-120q-33 0-56.5-23.5T200-200v-520q-17 0-28.5-11.5T160-760q0-17 11.5-28.5T200-800h160q0-17 11.5-28.5T400-840h160q17 0 28.5 11.5T600-800h160q17 0 28.5 11.5T800-760q0 17-11.5 28.5T760-720v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM400-280q17 0 28.5-11.5T440-320v-280q0-17-11.5-28.5T400-640q-17 0-28.5 11.5T360-600v280q0 17 11.5 28.5T400-280Zm160 0q17 0 28.5-11.5T600-320v-280q0-17-11.5-28.5T560-640q-17 0-28.5 11.5T520-600v280q0 17 11.5 28.5T560-280ZM280-720v520-520Z", "add": "M440-440H240q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h200v-200q0-17 11.5-28.5T480-760q17 0 28.5 11.5T520-720v200h200q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H520v200q0 17-11.5 28.5T480-200q-17 0-28.5-11.5T440-240v-200Z", "image": "M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0 0v-560 560Zm80-80h400q12 0 18-11t-2-21L586-459q-6-8-16-8t-16 8L450-320l-74-99q-6-8-16-8t-16 8l-80 107q-8 10-2 21t18 11Z", "check": "m382-354 339-339q12-12 28-12t28 12q12 12 12 28.5T777-636L410-268q-12 12-28 12t-28-12L182-440q-12-12-11.5-28.5T183-497q12-12 28.5-12t28.5 12l142 143Z", "close": "M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z", "undo": "M320-200q-17 0-28.5-11.5T280-240q0-17 11.5-28.5T320-280h244q63 0 109.5-40T720-420q0-60-46.5-100T564-560H312l76 76q11 11 11 28t-11 28q-11 11-28 11t-28-11L188-572q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l144-144q11-11 28-11t28 11q11 11 11 28t-11 28l-76 76h252q97 0 166.5 63T800-420q0 94-69.5 157T564-200H320Z", "visibility": "M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-134 0-244.5-72T61-462q-5-9-7.5-18.5T51-500q0-10 2.5-19.5T61-538q64-118 174.5-190T480-800q134 0 244.5 72T899-538q5 9 7.5 18.5T909-500q0 10-2.5 19.5T899-462q-64 118-174.5 190T480-200Zm0-300Zm0 220q113 0 207.5-59.5T832-500q-50-101-144.5-160.5T480-720q-113 0-207.5 59.5T128-500q50 101 144.5 160.5T480-280Z", "article": "M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0-560v560-560Zm120 480h200q17 0 28.5-11.5T560-320q0-17-11.5-28.5T520-360H320q-17 0-28.5 11.5T280-320q0 17 11.5 28.5T320-280Zm0-160h320q17 0 28.5-11.5T680-480q0-17-11.5-28.5T640-520H320q-17 0-28.5 11.5T280-480q0 17 11.5 28.5T320-440Zm0-160h320q17 0 28.5-11.5T680-640q0-17-11.5-28.5T640-680H320q-17 0-28.5 11.5T280-640q0 17 11.5 28.5T320-600Z", "construction": "M714-162 537-339l84-84 177 177q17 17 17 42t-17 42q-17 17-42 17t-42-17Zm-552 0q-17-17-17-42t17-42l234-234-68-68q-11 11-28 11t-28-11l-23-23v90q0 14-12 19t-22-5L106-576q-10-10-5-22t19-12h90l-22-22q-12-12-12-28t12-28l114-114q20-20 43-29t47-9q20 0 37.5 6t34.5 18q8 5 8.5 14t-6.5 16l-76 76 22 22q11 11 11 28t-11 28l68 68 90-90q-4-11-6.5-23t-2.5-24q0-59 40.5-99.5T701-841q8 0 15 .5t14 2.5q9 3 11.5 12.5T737-809l-65 65q-6 6-6 14t6 14l44 44q6 6 14 6t14-6l65-65q7-7 16.5-5t12.5 12q2 7 2.5 14t.5 15q0 59-40.5 99.5T701-561q-12 0-24-2t-23-7L246-162q-17 17-42 17t-42-17Z", "sell": "M856-390 570-104q-12 12-27 18t-30 6q-15 0-30-6t-27-18L103-457q-11-11-17-25.5T80-513v-287q0-33 23.5-56.5T160-880h287q16 0 31 6.5t26 17.5l352 353q12 12 17.5 27t5.5 30q0 15-5.5 29.5T856-390ZM513-160l286-286-353-354H160v286l353 354ZM260-640q25 0 42.5-17.5T320-700q0-25-17.5-42.5T260-760q-25 0-42.5 17.5T200-700q0 25 17.5 42.5T260-640Zm220 160Z", "remove": "M240-440q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h480q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H240Z", "shopping_cart": "M280-80q-33 0-56.5-23.5T200-160q0-33 23.5-56.5T280-240q33 0 56.5 23.5T360-160q0 33-23.5 56.5T280-80Zm400 0q-33 0-56.5-23.5T600-160q0-33 23.5-56.5T680-240q33 0 56.5 23.5T760-160q0 33-23.5 56.5T680-80ZM246-720l96 200h280l110-200H246Zm-38-80h590q23 0 35 20.5t1 41.5L692-482q-11 20-29.5 31T622-440H324l-44 80h440q17 0 28.5 11.5T760-320q0 17-11.5 28.5T720-280H280q-45 0-68-39.5t-2-78.5l54-98-144-304H80q-17 0-28.5-11.5T40-840q0-17 11.5-28.5T80-880h65q11 0 21 6t15 17l27 57Zm134 280h280-280Z", "home": "M240-200h120v-200q0-17 11.5-28.5T400-440h160q17 0 28.5 11.5T600-400v200h120v-360L480-740 240-560v360Zm-80 0v-360q0-19 8.5-36t23.5-28l240-180q21-16 48-16t48 16l240 180q15 11 23.5 28t8.5 36v360q0 33-23.5 56.5T720-120H560q-17 0-28.5-11.5T520-160v-200h-80v200q0 17-11.5 28.5T400-120H240q-33 0-56.5-23.5T160-200Zm320-270Z", "chevron_right": "M504-480 348-636q-11-11-11-28t11-28q11-11 28-11t28 11l184 184q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L404-268q-11 11-28 11t-28-11q-11-11-11-28t11-28l156-156Z", "content_copy": "M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-520q0-17 11.5-28.5T160-720q17 0 28.5 11.5T200-680v520h400q17 0 28.5 11.5T640-120q0 17-11.5 28.5T600-80H200Zm160-240v-480 480Z", "tune": "M480-120q-17 0-28.5-11.5T440-160v-160q0-17 11.5-28.5T480-360q17 0 28.5 11.5T520-320v40h280q17 0 28.5 11.5T840-240q0 17-11.5 28.5T800-200H520v40q0 17-11.5 28.5T480-120Zm-320-80q-17 0-28.5-11.5T120-240q0-17 11.5-28.5T160-280h160q17 0 28.5 11.5T360-240q0 17-11.5 28.5T320-200H160Zm160-160q-17 0-28.5-11.5T280-400v-40H160q-17 0-28.5-11.5T120-480q0-17 11.5-28.5T160-520h120v-40q0-17 11.5-28.5T320-600q17 0 28.5 11.5T360-560v160q0 17-11.5 28.5T320-360Zm160-80q-17 0-28.5-11.5T440-480q0-17 11.5-28.5T480-520h320q17 0 28.5 11.5T840-480q0 17-11.5 28.5T800-440H480Zm160-160q-17 0-28.5-11.5T600-640v-160q0-17 11.5-28.5T640-840q17 0 28.5 11.5T680-800v40h120q17 0 28.5 11.5T840-720q0 17-11.5 28.5T800-680H680v40q0 17-11.5 28.5T640-600Zm-480-80q-17 0-28.5-11.5T120-720q0-17 11.5-28.5T160-760h320q17 0 28.5 11.5T520-720q0 17-11.5 28.5T480-680H160Z", "swap_vert": "M360-440q-17 0-28.5-11.5T320-480v-247l-75 75q-11 11-27.5 11T189-652q-12-12-12-28.5t12-28.5l143-143q6-6 13-8.5t15-2.5q8 0 15 2.5t13 8.5l144 144q12 12 11.5 28T531-652q-12 11-28 11.5T475-652l-75-75v247q0 17-11.5 28.5T360-440ZM600-97q-8 0-15-2.5t-13-8.5L428-252q-12-12-11.5-28t12.5-28q12-11 28-11.5t28 11.5l75 75v-247q0-17 11.5-28.5T600-520q17 0 28.5 11.5T640-480v247l75-75q11-11 27.5-11t28.5 11q12 12 12 28.5T771-251L628-108q-6 6-13 8.5T600-97Z", "search": "M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z", "dashboard": "M520-640v-160q0-17 11.5-28.5T560-840h240q17 0 28.5 11.5T840-800v160q0 17-11.5 28.5T800-600H560q-17 0-28.5-11.5T520-640ZM120-480v-320q0-17 11.5-28.5T160-840h240q17 0 28.5 11.5T440-800v320q0 17-11.5 28.5T400-440H160q-17 0-28.5-11.5T120-480Zm400 320v-320q0-17 11.5-28.5T560-520h240q17 0 28.5 11.5T840-480v320q0 17-11.5 28.5T800-120H560q-17 0-28.5-11.5T520-160Zm-400 0v-160q0-17 11.5-28.5T160-360h240q17 0 28.5 11.5T440-320v160q0 17-11.5 28.5T400-120H160q-17 0-28.5-11.5T120-160Zm80-360h160v-240H200v240Zm400 320h160v-240H600v240Zm0-480h160v-80H600v80ZM200-200h160v-80H200v80Zm160-320Zm240-160Zm0 240ZM360-280Z", "category": "m297-581 149-243q6-10 15-14.5t19-4.5q10 0 19 4.5t15 14.5l149 243q6 10 6 21t-5 20q-5 9-14 14.5t-21 5.5H331q-12 0-21-5.5T296-540q-5-9-5-20t6-21ZM700-80q-75 0-127.5-52.5T520-260q0-75 52.5-127.5T700-440q75 0 127.5 52.5T880-260q0 75-52.5 127.5T700-80Zm-580-60v-240q0-17 11.5-28.5T160-420h240q17 0 28.5 11.5T440-380v240q0 17-11.5 28.5T400-100H160q-17 0-28.5-11.5T120-140Zm580-20q42 0 71-29t29-71q0-42-29-71t-71-29q-42 0-71 29t-29 71q0 42 29 71t71 29Zm-500-20h160v-160H200v160Zm202-420h156l-78-126-78 126Zm78 0ZM360-340Zm340 80Z", "menu": "M160-240q-17 0-28.5-11.5T120-280q0-17 11.5-28.5T160-320h640q17 0 28.5 11.5T840-280q0 17-11.5 28.5T800-240H160Zm0-200q-17 0-28.5-11.5T120-480q0-17 11.5-28.5T160-520h640q17 0 28.5 11.5T840-480q0 17-11.5 28.5T800-440H160Zm0-200q-17 0-28.5-11.5T120-680q0-17 11.5-28.5T160-720h640q17 0 28.5 11.5T840-680q0 17-11.5 28.5T800-640H160Z", "schedule": "M520-496v-144q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640v159q0 8 3 15.5t9 13.5l132 132q11 11 28 11t28-11q11-11 11-28t-11-28L520-496ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-400Zm0 320q133 0 226.5-93.5T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160Z", "upload_file": "M440-367v127q0 17 11.5 28.5T480-200q17 0 28.5-11.5T520-240v-127l36 36q6 6 13.5 9t15 2.5q7.5-.5 14.5-3.5t13-9q11-12 11.5-28T612-388L508-492q-6-6-13-8.5t-15-2.5q-8 0-15 2.5t-13 8.5L348-388q-12 12-11.5 28t12.5 28q12 11 28 11.5t28-11.5l35-35ZM240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h287q16 0 30.5 6t25.5 17l194 194q11 11 17 25.5t6 30.5v447q0 33-23.5 56.5T720-80H240Zm280-560v-160H240v640h480v-440H560q-17 0-28.5-11.5T520-640ZM240-800v200-200 640-640Z", "edit": "M200-200h57l391-391-57-57-391 391v57Zm-40 80q-17 0-28.5-11.5T120-160v-97q0-16 6-30.5t17-25.5l505-504q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L313-143q-11 11-25.5 17t-30.5 6h-97Zm600-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z", "open_in_new": "M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h240q17 0 28.5 11.5T480-800q0 17-11.5 28.5T440-760H200v560h560v-240q0-17 11.5-28.5T800-480q17 0 28.5 11.5T840-440v240q0 33-23.5 56.5T760-120H200Zm560-584L416-360q-11 11-28 11t-28-11q-11-11-11-28t11-28l344-344H600q-17 0-28.5-11.5T560-800q0-17 11.5-28.5T600-840h200q17 0 28.5 11.5T840-800v200q0 17-11.5 28.5T800-560q-17 0-28.5-11.5T760-600v-104Z", "palette": "M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 32.5-156t88-127Q256-817 330-848.5T488-880q80 0 151 27.5t124.5 76q53.5 48.5 85 115T880-518q0 115-70 176.5T640-280h-74q-9 0-12.5 5t-3.5 11q0 12 15 34.5t15 51.5q0 50-27.5 74T480-80Zm0-400Zm-220 40q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm120-160q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm200 0q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm120 160q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17ZM480-160q9 0 14.5-5t5.5-13q0-14-15-33t-15-57q0-42 29-67t71-25h70q66 0 113-38.5T800-518q0-121-92.5-201.5T488-800q-136 0-232 93t-96 227q0 133 93.5 226.5T480-160Z", "web": "M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm0-80h420v-140H160v140Zm500 0h140v-360H660v360ZM160-460h420v-140H160v140Z", "title": "M420-680H260q-25 0-42.5-17.5T200-740q0-25 17.5-42.5T260-800h440q25 0 42.5 17.5T760-740q0 25-17.5 42.5T700-680H540v460q0 25-17.5 42.5T480-160q-25 0-42.5-17.5T420-220v-460Z", "expand_more": "M480-362q-8 0-15-2.5t-13-8.5L268-557q-11-11-11-28t11-28q11-11 28-11t28 11l156 156 156-156q11-11 28-11t28 11q11 11 11 28t-11 28L508-373q-6 6-13 8.5t-15 2.5Z", "group": "M40-272q0-34 17.5-62.5T104-378q62-31 126-46.5T360-440q66 0 130 15.5T616-378q29 15 46.5 43.5T680-272v32q0 33-23.5 56.5T600-160H120q-33 0-56.5-23.5T40-240v-32Zm800 112H738q11-18 16.5-38.5T760-240v-40q0-44-24.5-84.5T666-434q51 6 96 20.5t84 35.5q36 20 55 44.5t19 53.5v40q0 33-23.5 56.5T840-160ZM360-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47Zm400-160q0 66-47 113t-113 47q-11 0-28-2.5t-28-5.5q27-32 41.5-71t14.5-81q0-42-14.5-81T544-792q14-5 28-6.5t28-1.5q66 0 113 47t47 113ZM120-240h480v-32q0-11-5.5-20T580-306q-54-27-109-40.5T360-360q-56 0-111 13.5T140-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T440-640q0-33-23.5-56.5T360-720q-33 0-56.5 23.5T280-640q0 33 23.5 56.5T360-560Zm0 320Zm0-400Z", "download": "M480-337q-8 0-15-2.5t-13-8.5L308-492q-12-12-11.5-28t11.5-28q12-12 28.5-12.5T365-549l75 75v-286q0-17 11.5-28.5T480-800q17 0 28.5 11.5T520-760v286l75-75q12-12 28.5-11.5T652-548q11 12 11.5 28T652-492L508-348q-6 6-13 8.5t-15 2.5ZM240-160q-33 0-56.5-23.5T160-240v-80q0-17 11.5-28.5T200-360q17 0 28.5 11.5T240-320v80h480v-80q0-17 11.5-28.5T760-360q17 0 28.5 11.5T800-320v80q0 33-23.5 56.5T720-160H240Z", "lock": "M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z", "person_add": "M720-520h-80q-17 0-28.5-11.5T600-560q0-17 11.5-28.5T640-600h80v-80q0-17 11.5-28.5T760-720q17 0 28.5 11.5T800-680v80h80q17 0 28.5 11.5T920-560q0 17-11.5 28.5T880-520h-80v80q0 17-11.5 28.5T760-400q-17 0-28.5-11.5T720-440v-80Zm-360 40q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM40-240v-32q0-34 17.5-62.5T104-378q62-31 126-46.5T360-440q66 0 130 15.5T616-378q29 15 46.5 43.5T680-272v32q0 33-23.5 56.5T600-160H120q-33 0-56.5-23.5T40-240Zm80 0h480v-32q0-11-5.5-20T580-306q-54-27-109-40.5T360-360q-56 0-111 13.5T140-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T440-640q0-33-23.5-56.5T360-720q-33 0-56.5 23.5T280-640q0 33 23.5 56.5T360-560Zm0-80Zm0 400Z", "logout": "M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h240q17 0 28.5 11.5T480-800q0 17-11.5 28.5T440-760H200v560h240q17 0 28.5 11.5T480-160q0 17-11.5 28.5T440-120H200Zm487-320H400q-17 0-28.5-11.5T360-480q0-17 11.5-28.5T400-520h287l-75-75q-11-11-11-27t11-28q11-12 28-12.5t29 11.5l143 143q12 12 12 28t-12 28L669-309q-12 12-28.5 11.5T612-310q-11-12-10.5-28.5T613-366l74-74Z", "history": "M480-120q-126 0-223-76.5T131-392q-4-15 6-27.5t27-14.5q16-2 29 6t18 24q24 90 99 147t170 57q117 0 198.5-81.5T760-480q0-117-81.5-198.5T480-760q-69 0-129 32t-101 88h70q17 0 28.5 11.5T360-600q0 17-11.5 28.5T320-560H160q-17 0-28.5-11.5T120-600v-160q0-17 11.5-28.5T160-800q17 0 28.5 11.5T200-760v54q51-64 124.5-99T480-840q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-480q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-120Zm40-376 100 100q11 11 11 28t-11 28q-11 11-28 11t-28-11L452-452q-6-6-9-13.5t-3-15.5v-159q0-17 11.5-28.5T480-680q17 0 28.5 11.5T520-640v144Z", "receipt_long": "M240-80q-50 0-85-35t-35-85v-80q0-17 11.5-28.5T160-320h80v-536q0-7 6-9.5t11 2.5l29 29q6 6 14 6t14-6l32-32q6-6 14-6t14 6l32 32q6 6 14 6t14-6l32-32q6-6 14-6t14 6l32 32q6 6 14 6t14-6l32-32q6-6 14-6t14 6l32 32q6 6 14 6t14-6l32-32q6-6 14-6t14 6l32 32q6 6 14 6t14-6l29-29q5-5 11-2.5t6 9.5v656q0 50-35 85t-85 35H240Zm480-80q17 0 28.5-11.5T760-200v-560H320v440h320q17 0 28.5 11.5T680-280v80q0 17 11.5 28.5T720-160ZM400-680h160q17 0 28.5 11.5T600-640q0 17-11.5 28.5T560-600H400q-17 0-28.5-11.5T360-640q0-17 11.5-28.5T400-680Zm0 120h160q17 0 28.5 11.5T600-520q0 17-11.5 28.5T560-480H400q-17 0-28.5-11.5T360-520q0-17 11.5-28.5T400-560Zm280-40q-17 0-28.5-11.5T640-640q0-17 11.5-28.5T680-680q17 0 28.5 11.5T720-640q0 17-11.5 28.5T680-600Zm0 120q-17 0-28.5-11.5T640-520q0-17 11.5-28.5T680-560q17 0 28.5 11.5T720-520q0 17-11.5 28.5T680-480ZM240-160h360v-80H200v40q0 17 11.5 28.5T240-160Zm-40 0v-80 80Z", "bar_chart": "M680-160q-17 0-28.5-11.5T640-200v-200q0-17 11.5-28.5T680-440h80q17 0 28.5 11.5T800-400v200q0 17-11.5 28.5T760-160h-80Zm-240 0q-17 0-28.5-11.5T400-200v-560q0-17 11.5-28.5T440-800h80q17 0 28.5 11.5T560-760v560q0 17-11.5 28.5T520-160h-80Zm-240 0q-17 0-28.5-11.5T160-200v-360q0-17 11.5-28.5T200-600h80q17 0 28.5 11.5T320-560v360q0 17-11.5 28.5T280-160h-80Z"};
   var ICON_CHOICES = [["inventory_2", "Caixa (produtos)"], ["home_repair_service", "Maleta (serviços)"], ["event", "Calendário"], ["shopping_bag", "Sacola"], ["storefront", "Loja"], ["language", "Globo (site)"], ["call", "Telefone"], ["mail", "E-mail"], ["location_on", "Localização"], ["campaign", "Megafone"], ["description", "Documento"], ["play_circle", "Vídeo"], ["support_agent", "Atendimento"], ["info", "Informação"], ["star", "Estrela"], ["chat", "Conversa"], ["article", "Artigo (blog)"], ["sell", "Etiqueta (promoções)"], ["link", "Link"]];
   var STASH = 'grupoepj-linktree-draft';
   var state = JSON.parse(document.getElementById('state').textContent);
@@ -1431,6 +1574,7 @@
       el('span', { class: 't' }, [el('strong', { text: s.cta.title }), s.cta.subtitle ? el('small', { text: s.cta.subtitle }) : null]),
       el('span', { class: 'bubble' }, [icon('support_agent')])
     ]));
+    if (bannerOn('home')) { var bnh = bannerCarousel(); if (bnh) add(sheet, bnh); }
     if (s.slides && s.slides.length) {
       if (s.companiesLabel) add(sheet, el('h2', { class: 'sec-label', text: s.companiesLabel }));
       add(sheet, carousel(s.slides));
@@ -1576,6 +1720,15 @@
       var never = live.filter(function (p) { return !addedIds[p.id]; }).map(function (p) { return { label: p.name, n: 0, sub: 'Nunca adicionado' }; });
       var adds = s.byProductAdds.map(function (r) { return { label: r.name, n: r.qty, sub: r.people + (r.people === 1 ? ' pessoa' : ' pessoas') }; });
       var least = never.concat(adds.slice().reverse()).slice(0, 8);
+      var low = liveProducts().filter(function (p) { var st = stockOf(p); return st !== null && st <= 1; })
+        .sort(function (a, b) { return stockOf(a) - stockOf(b); })
+        .map(function (p) { var st = stockOf(p); return { label: p.name, n: st, sub: st === 0 ? 'Esgotado' : 'Mostrando "Últimas unidades!"' }; });
+      var lowMore = low.length > 10 ? low.length - 10 : 0;
+      low = low.slice(0, 10);
+      add(c, el('div', { class: 'd-grid2' }, [
+        dcard('Produtos mais vistos', [rankList((s.byProductViews || []).slice(0, 8).map(function (r) { return { label: r.name, n: r.n, sub: r.people + (r.people === 1 ? ' pessoa' : ' pessoas') }; }), 'n', function (v) { return v + (v === 1 ? ' visita' : ' visitas'); }, 'Ninguém abriu a página de um produto ainda.')]),
+        dcard('Estoque baixo (no ar)', [rankList(low, 'n', function (v) { return v + ' un.'; }, 'Nenhum produto com estoque baixo.')], null, 'Produtos com 1 unidade ou esgotados.' + (lowMore ? ' E mais ' + lowMore + ' na aba Produtos.' : ''))
+      ]));
       add(c, el('div', { class: 'd-grid2' }, [
         dcard('Mais adicionados ao carrinho', [rankList(adds.slice(0, 8), 'n', function (v) { return v + ' un.'; })]),
         dcard('Menos adicionados ao carrinho', [rankList(least, 'n', function (v) { return v + ' un.'; }, 'Sem produtos no ar.')], null, 'Inclui produtos no ar que ninguém adicionou.')
@@ -1963,6 +2116,8 @@
         return [imageField('Foto', it, 'image', 'product'), textField('Código do produto', it, 'code', { hint: 'Na importação por planilha, liga a foto ao produto.' }), textField('Nome', it, 'name'), textField('Descrição curta (opcional)', it, 'desc'),
           selectField('Categoria', it, 'cat', opts, el('button', { type: 'button', class: 'ed-link', text: 'Gerenciar categorias', onclick: function () { goTab('categorias'); } })),
           el('div', { class: 'adm-2' }, [numField('Preço (R$)', it, 'price', 'Vazio = sob consulta'), numField('Preço antigo', it, 'oldPrice', 'Aparece riscado')]),
+          intField('Estoque (unidades)', it, 'stock', 'Não aparece no site. Com 1 unidade, o site mostra "Últimas unidades!". Com 0, mostra "Esgotado". Vazio = sem controle.'),
+          checkField('Destaque: aparece no banner da página inicial e das promoções', it, 'featured'),
           dateField('Começa em', it, 'start', 'Vazio = já começa ao publicar'), dateField('Termina em', it, 'end', 'Vazio = fica no ar até ser pausado'),
           checkField('No ar (desmarque para pausar)', it, 'active')];
       } },
@@ -2044,17 +2199,97 @@
       });
       box.textContent = '';
       box.appendChild(dataTable('product', arr, [
-        { h: 'Produto', w: 'minmax(0, 2.2fr)', cell: function (p) { return mainCell(thumb(safeImg(p.image), 'white', 'sell'), p.name, (p.code ? p.code + ', ' : '') + (catName(p, cats) || 'Sem categoria'), [promoChip(p), chip(hasPrice(p) ? money(p.price) : 'Sob consulta', 'off')]); } },
+        { h: 'Produto', w: 'minmax(0, 2.2fr)', cell: function (p) { return mainCell(thumb(safeImg(p.image), 'white', 'sell'), p.name, (p.code ? p.code + ', ' : '') + (catName(p, cats) || 'Sem categoria'), [promoChip(p), chip(hasPrice(p) ? money(p.price) : 'Sob consulta', 'off'), stockChip(p)]); } },
         { h: 'Categoria', cell: function (p) { return catName(p, cats) || '—'; } },
         { h: 'Preço', cell: function (p) { return hasPrice(p) ? money(p.price) : 'Sob consulta'; } },
+        { h: 'Estoque', cell: function (p) { var s = stockOf(p); return s === null ? '—' : el('span', { class: 'cell-stock' }, [String(s) + ' un.', stockChip(p)]); } },
         { h: 'Situação', cell: function (p) { return promoChip(p); } },
         { h: 'Período', w: 'minmax(0, 1.6fr)', cell: function (p) { return el('small', { class: 'cell-sub', text: period(p) }); } }
       ], idx, 'Nenhum produto encontrado.'));
+      var tbl = box.lastChild, bar = bulkProducts(arr, idx, tbl, draw);
+      if (bar) { box.insertBefore(bar, tbl); tbl.classList.add('sel'); }
     }
     search.addEventListener('input', function () { panel.pq = search.value; draw(); });
     draw();
     add(c, dcard(null, [el('div', { class: 'd-tools' }, [el('div', { class: 'd-search' }, [icon('search'), search]), seg]), box]));
-    add(c, dcard('Página de promoções', [el('div', { class: 'd-grid2' }, [textField('Título', pr, 'title'), textField('Frase de apoio', pr, 'subtitle')])]));
+    add(c, dcard('Página de promoções', [el('div', { class: 'd-grid2' }, [textField('Título', pr, 'title'), textField('Frase de apoio', pr, 'subtitle')]),
+      switchField('Banner de destaques na página inicial', pr, 'bannerHome', true),
+      switchField('Banner de destaques na página de promoções', pr, 'bannerShop', true)], null,
+      'O banner escolhe sozinho: mais visto, mais procurado, mais pedido, maior desconto, últimas unidades, os que acabam logo e os marcados como Destaque.'));
+  }
+  /* ---------- produtos: seleção em massa (desativar, ativar, apagar) ---------- */
+  function bulkProducts(arr, idx, table, redraw) {
+    if (!canEdit()) return null;
+    var sel = panel.psel = panel.psel || {};
+    var exists = {};
+    arr.forEach(function (p) { exists[p.id] = 1; });
+    Object.keys(sel).forEach(function (id) { if (!exists[id]) delete sel[id]; });
+    var visible = idx.map(function (i) { return arr[i]; });
+    var rows = [].slice.call(table.querySelectorAll('.tbl-row'));
+    rows.forEach(function (row, k) {
+      var p = visible[k];
+      if (!p) return;
+      var ck = el('input', { type: 'checkbox', 'aria-label': 'Selecionar ' + (p.name || 'produto') });
+      ck.checked = !!sel[p.id];
+      ck.addEventListener('change', function () { if (ck.checked) sel[p.id] = 1; else delete sel[p.id]; line.classList.toggle('on', ck.checked); redraw(); });
+      var line = el('div', { class: 'tbl-line' + (ck.checked ? ' on' : '') });
+      row.parentNode.insertBefore(line, row);
+      line.appendChild(el('label', { class: 'tbl-ck' }, [ck]));
+      line.appendChild(row);
+    });
+    var picked = arr.filter(function (p) { return sel[p.id]; });
+    var visPicked = visible.filter(function (p) { return sel[p.id]; }).length;
+    var all = el('input', { type: 'checkbox', 'aria-label': 'Selecionar todos da lista' });
+    all.checked = visible.length > 0 && visPicked === visible.length;
+    all.indeterminate = visPicked > 0 && visPicked < visible.length;
+    all.disabled = !visible.length;
+    all.addEventListener('change', function () {
+      visible.forEach(function (p) { if (all.checked) sel[p.id] = 1; else delete sel[p.id]; });
+      redraw();
+    });
+    var bar = el('div', { class: 'bulk' + (picked.length ? ' on' : '') }, [
+      el('label', { class: 'bulk-all' }, [all, el('span', { text: picked.length ? picked.length + (picked.length === 1 ? ' selecionado' : ' selecionados') : 'Selecionar todos (' + visible.length + ')' })])
+    ]);
+    if (picked.length) {
+      var paused = picked.filter(function (p) { return p.active === false; }).length;
+      bar.appendChild(el('div', { class: 'bulk-act' }, [
+        paused ? el('button', { type: 'button', class: 'd-btn sm', onclick: function () { confirmBulk('ativar', picked, redraw); } }, [icon('play_arrow'), el('span', { text: 'Ativar' })]) : null,
+        paused < picked.length ? el('button', { type: 'button', class: 'd-btn sm', onclick: function () { confirmBulk('desativar', picked, redraw); } }, [icon('pause'), el('span', { text: 'Desativar' })]) : null,
+        el('button', { type: 'button', class: 'd-btn sm danger', onclick: function () { confirmBulk('apagar', picked, redraw); } }, [icon('delete'), el('span', { text: 'Apagar' })]),
+        el('button', { type: 'button', class: 'd-btn sm ghost', onclick: function () { panel.psel = {}; redraw(); } }, ['Limpar seleção'])
+      ]));
+    }
+    return bar;
+  }
+  function confirmBulk(action, picked, redraw) {
+    var n = picked.length, plural = n === 1 ? ' produto' : ' produtos';
+    var T = {
+      apagar: ['Apagar ' + n + plural + '?', 'Eles saem do site e do sistema. A versão anterior fica guardada no Histórico, caso precise voltar.', 'Apagar', true],
+      desativar: ['Desativar ' + n + plural + '?', 'Eles saem do site, mas continuam cadastrados aqui no painel. Dá para ativar de novo quando quiser.', 'Desativar', false],
+      ativar: ['Ativar ' + n + plural + '?', 'Eles voltam para o site, respeitando as datas de começo e fim de cada um.', 'Ativar', false]
+    }[action];
+    var names = picked.slice(0, 8).map(function (p) { return el('li', { text: (p.code ? p.code + ' · ' : '') + (p.name || 'Sem nome') }); });
+    if (n > 8) names.push(el('li', { class: 'more', text: 'e mais ' + (n - 8) + '…' }));
+    var msg = el('p', { class: 'dm-status', role: 'status' });
+    var go = el('button', { type: 'button', class: 'd-btn ' + (T[3] ? 'danger-solid' : 'primary') }, [T[2]]);
+    var close = dmodal(T[0], [
+      el('p', { class: 'dm-lead', text: T[1] }),
+      el('ul', { class: 'bulk-list' }, names),
+      el('p', { class: 'ed-hint', text: 'A mudança é publicada no site na hora.' }),
+      msg
+    ], [el('button', { type: 'button', class: 'd-btn', onclick: function () { close(); } }, ['Cancelar']), go]);
+    go.addEventListener('click', function () {
+      var ids = {};
+      picked.forEach(function (p) { ids[p.id] = 1; });
+      var prods = draft.promo.products;
+      if (action === 'apagar') draft.promo.products = prods.filter(function (p) { return !ids[p.id]; });
+      else prods.forEach(function (p) { if (ids[p.id]) p.active = action === 'ativar'; });
+      panel.psel = {};
+      close();
+      markDirty();
+      refresh();
+      save();
+    });
   }
   function tabCategories(c) {
     var pr = draft.promo, prods = pr.products;
@@ -2264,7 +2499,7 @@
       ])
     ]);
   }
-  var CSV_TEMPLATE = 'codigo;nome;categoria;preco_normal;promocao;preco_promocao\r\nIMP001;Impressora laser;Impressão;1499,90;sim;1299,90\r\nTON010;Toner preto;Suprimentos;189,90;não;\r\nTV055;TV 55 polegadas;Sinalização digital;3200,00;sim;2899,00\r\n';
+  var CSV_TEMPLATE = 'codigo;nome;categoria;preco_normal;promocao;preco_promocao;estoque\r\nIMP001;Impressora laser;Impressão;1499,90;sim;1299,90;5\r\nTON010;Toner preto;Suprimentos;189,90;não;;12\r\nTV055;TV 55 polegadas;Sinalização digital;3200,00;sim;2899,00;1\r\n';
   function loadJSZip() {
     if (window.JSZip) return Promise.resolve(window.JSZip);
     return new Promise(function (res, rej) {
@@ -2309,7 +2544,8 @@
     promoPrice: ['precopromocao', 'precopromocional', 'precodepromocao', 'valorpromocao', 'precopromo'],
     promo: ['promocao', 'epromocao', 'empromocao', 'sepromocao', 'promo', 'ehpromocao'],
     price: ['preconormal', 'preco', 'valor', 'valornormal', 'precoregular'],
-    desc: ['descricao', 'descricaocurta']
+    desc: ['descricao', 'descricaocurta'],
+    stock: ['estoque', 'quantidade', 'qtd', 'qtde', 'saldo', 'estoqueatual', 'quantidadeemestoque']
   };
   function csvKey(t) { return norm(t).replace(/[^a-z0-9]/g, ''); }
   function readProducts(rows) {
@@ -2319,13 +2555,13 @@
       head.forEach(function (h, i) { if (at < 0 && CSV_COLS[k].indexOf(h) >= 0 && Object.keys(idx).every(function (o) { return idx[o] !== i; })) at = i; });
       if (at >= 0) { idx[k] = at; hasHead = true; }
     });
-    if (!hasHead || idx.name == null) { idx = { code: 0, name: 1, category: 2, price: 3, promo: 4, promoPrice: 5 }; } else rows = rows.slice(1);
+    if (!hasHead || idx.name == null) { idx = { code: 0, name: 1, category: 2, price: 3, promo: 4, promoPrice: 5, stock: 6 }; } else rows = rows.slice(1);
     if (!hasHead) { /* sem cabeçalho: usa a ordem do modelo */ }
     return rows.map(function (r, n) {
       function v(k) { return idx[k] != null ? String(r[idx[k]] == null ? '' : r[idx[k]]).trim() : ''; }
-      var flag = norm(v('promo'));
+      var flag = norm(v('promo')), sv = parseMoney(v('stock'));
       return { line: n + (hasHead ? 2 : 1), code: v('code'), name: v('name'), category: v('category'), desc: v('desc'),
-        price: parseMoney(v('price')), promo: ['sim', 's', 'yes', 'y', '1', 'x', 'true', 'verdadeiro', 'promocao'].indexOf(flag) >= 0, promoPrice: parseMoney(v('promoPrice')) };
+        price: parseMoney(v('price')), promo: ['sim', 's', 'yes', 'y', '1', 'x', 'true', 'verdadeiro', 'promocao'].indexOf(flag) >= 0, promoPrice: parseMoney(v('promoPrice')), stock: sv === '' ? '' : Math.max(0, Math.floor(sv)) };
     });
   }
   function openImport() {
@@ -2431,6 +2667,7 @@
         if (it.promo && it.promoPrice === '') res.noPromoPrice++;
         prod.price = usePromo ? it.promoPrice : it.price;
         prod.oldPrice = usePromo && it.price !== '' ? it.price : '';
+        if (it.stock !== '' && it.stock != null) prod.stock = it.stock;
         if (startIso) prod.start = startIso;
         if (endIso) prod.end = endIso;
         if (prod.active == null) prod.active = true;
@@ -2827,6 +3064,17 @@
     input.addEventListener('input', function () { obj[key] = parseMoney(input.value); markDirty(); });
     return el('label', { class: 'ed-field' }, [el('span', { text: label }), input, hint ? el('small', { text: hint }) : null]);
   }
+  function intField(label, obj, key, hint) {
+    var input = el('input', { type: 'text', inputmode: 'numeric', placeholder: 'Sem controle', autocomplete: 'off' });
+    input.value = obj[key] === '' || obj[key] == null ? '' : String(obj[key]);
+    input.addEventListener('input', function () { var t = input.value.replace(/[^0-9]/g, ''); obj[key] = t === '' ? '' : Number(t); markDirty(); });
+    return el('label', { class: 'ed-field' }, [el('span', { text: label }), input, hint ? el('small', { text: hint }) : null]);
+  }
+  function stockChip(p) {
+    var s = stockOf(p);
+    if (s === null) return null;
+    return s === 0 ? chip('Esgotado', 'off') : s <= 1 ? chip('Últimas unidades', 'warn') : null;
+  }
   function toLocalInput(iso) {
     if (!iso) return '';
     var d = new Date(iso);
@@ -3115,15 +3363,6 @@
     });
     draw();
   }
-  function openSort(update) {
-    var close = null;
-    var list = el('div', { class: 'bs-list', role: 'radiogroup', 'aria-label': 'Ordenar por' }, SORTS.map(function (s) {
-      var on = promoFilter.sort === s[0];
-      return el('button', { type: 'button', class: 'bs-opt', role: 'radio', 'aria-checked': on ? 'true' : 'false',
-        onclick: function () { promoFilter.sort = s[0]; if (close) close(); update(); } }, [el('span', { text: s[1] }), on ? icon('check') : null]);
-    }));
-    close = openSheet('Ordenar por', [list]);
-  }
   var STATUS_LABEL = { 'no-ar': 'no ar', agendada: 'agendada', encerrada: 'encerrada', pausada: 'pausada' };
   function promoStatus(p, now) {
     now = now || Date.now();
@@ -3151,29 +3390,8 @@
   function loadCart() { try { var c = JSON.parse(localStorage.getItem(CART_KEY) || '{}'); return c && typeof c === 'object' ? c : {}; } catch (e) { return {}; } }
   function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} }
   var cart = loadCart();
-  function cartLines() {
-    var map = {}, lines = [], changed = false;
-    liveProducts().forEach(function (p) { map[p.id] = p; });
-    Object.keys(cart).forEach(function (id) {
-      var q = Math.max(0, Math.floor(cart[id] || 0));
-      if (!map[id] || !q) { delete cart[id]; changed = true; return; }
-      lines.push({ p: map[id], q: q });
-    });
-    if (changed) saveCart();
-    return lines;
-  }
   function countOf(lines) { return lines.reduce(function (a, l) { return a + l.q; }, 0); }
   function totalOf(lines) { return lines.reduce(function (a, l) { return a + (hasPrice(l.p) ? Number(l.p.price) * l.q : 0); }, 0); }
-  function setQty(id, q) {
-    q = Math.max(0, Math.min(999, Math.floor(q)));
-    var prev = cart[id] || 0;
-    if (q) cart[id] = q; else delete cart[id];
-    saveCart();
-    if (q !== prev) {
-      var p = liveProducts().filter(function (x) { return x.id === id; })[0];
-      if (p) track({ type: q > prev ? 'add_to_cart' : 'remove_from_cart', productId: p.id, productName: p.name, qty: Math.abs(q - prev), value: hasPrice(p) ? Number(p.price) * Math.abs(q - prev) : null });
-    }
-  }
   function quoteMessage(lines, sellerName) {
     var first = (sellerName || '').trim().split(/\s+/)[0];
     var out = ['Olá' + (first ? ', ' + first : '') + '! Vim pela página de promoções do Grupoepj e gostaria de uma cotação:', ''];
@@ -3197,60 +3415,274 @@
     if (!/wa\.me\/|whatsapp\.com/i.test(u)) return u;
     return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'text=' + encodeURIComponent(text);
   }
-  function stepper(q, onChange, name) {
-    return el('div', { class: 'stepper', role: 'group', 'aria-label': 'Quantidade' + (name ? ' de ' + name : '') }, [
-      el('button', { type: 'button', 'aria-label': q > 1 ? 'Diminuir' : 'Tirar do carrinho', onclick: function () { onChange(q - 1); } }, [icon(q > 1 ? 'remove' : 'delete')]),
-      el('span', { class: 'qty', 'aria-live': 'polite', text: String(q) }),
-      el('button', { type: 'button', 'aria-label': 'Aumentar', onclick: function () { onChange(q + 1); } }, [icon('add')])
-    ]);
-  }
   function refreshCartBar() {
     if (!cartBarEl) return;
     var lines = cartLines(), n = countOf(lines), total = totalOf(lines);
     cartBarEl.textContent = '';
     cartBarEl.classList.toggle('show', n > 0);
+    document.body.classList.toggle('cart-on', n > 0);
     cartBarEl.setAttribute('aria-hidden', n > 0 ? 'false' : 'true');
     if (n > 0) cartBarEl.removeAttribute('tabindex'); else cartBarEl.setAttribute('tabindex', '-1');
     add(cartBarEl, el('span', { class: 'cb-ic' }, [icon('shopping_cart'), el('span', { class: 'cb-n', text: String(n) })]));
     add(cartBarEl, el('span', { class: 'cb-t', text: 'Ver carrinho' }));
     add(cartBarEl, total > 0 ? el('span', { class: 'cb-v', text: money(total) }) : null);
   }
-  function productCard(p) {
-    var img = safeImg(p.image), ends = endsLabel(p), action = el('div', { class: 'pc-act' });
+  /* ---------- loja: estoque, destaques, categorias em carrossel e página do produto ---------- */
+  function stockOf(p) {
+    var s = p ? p.stock : null;
+    if (s === '' || s == null) return null;
+    s = Number(s);
+    return isNaN(s) ? null : Math.max(0, Math.floor(s));
+  }
+  function soldOut(p) { return stockOf(p) === 0; }
+  function lastUnits(p) { var s = stockOf(p); return s !== null && s > 0 && s <= 1; }
+  function maxQty(p) { var s = stockOf(p); return s === null ? 999 : Math.min(999, s); }
+  function prodHref(p) { return '#produto/' + encodeURIComponent(p.id); }
+  function catHref(id) { return '#categoria/' + encodeURIComponent(id || 'outros'); }
+  function liveById(id) { return liveProducts().filter(function (p) { return p.id === id; })[0] || null; }
+  function knownCats() { var k = {}; promoCats().forEach(function (c) { k[c.id] = 1; }); return k; }
+  function catIdOf(p) { return p.cat && knownCats()[p.cat] ? p.cat : 'outros'; }
+  function offPct(p) { var d = discountOf(p); return d >= 0.01 ? Math.round(d * 100) : 0; }
+
+  function cartLines() {
+    var map = {}, lines = [], changed = false;
+    liveProducts().forEach(function (p) { map[p.id] = p; });
+    Object.keys(cart).forEach(function (id) {
+      var p = map[id], q = Math.max(0, Math.floor(cart[id] || 0));
+      if (p) q = Math.min(q, maxQty(p));
+      if (!p || !q) { delete cart[id]; changed = true; return; }
+      if (q !== cart[id]) { cart[id] = q; changed = true; }
+      lines.push({ p: p, q: q });
+    });
+    if (changed) saveCart();
+    return lines;
+  }
+  function setQty(id, q) {
+    var p = liveById(id);
+    q = Math.max(0, Math.min(p ? maxQty(p) : 999, Math.floor(q)));
+    var prev = cart[id] || 0;
+    if (q) cart[id] = q; else delete cart[id];
+    saveCart();
+    if (q !== prev && p) track({ type: q > prev ? 'add_to_cart' : 'remove_from_cart', productId: p.id, productName: p.name, qty: Math.abs(q - prev), value: hasPrice(p) ? Number(p.price) * Math.abs(q - prev) : null });
+  }
+  function stepper(q, onChange, name, max) {
+    var full = max != null && q >= max;
+    return el('div', { class: 'stepper', role: 'group', 'aria-label': 'Quantidade' + (name ? ' de ' + name : '') }, [
+      el('button', { type: 'button', 'aria-label': q > 1 ? 'Diminuir' : 'Tirar do carrinho', onclick: function () { onChange(q - 1); } }, [icon(q > 1 ? 'remove' : 'delete')]),
+      el('span', { class: 'qty', 'aria-live': 'polite', text: String(q) }),
+      el('button', { type: 'button', 'aria-label': full ? 'Quantidade máxima em estoque' : 'Aumentar', disabled: full ? true : null, onclick: function () { onChange(q + 1); } }, [icon('add')])
+    ]);
+  }
+
+  /* cartão do produto (foto e nome abrem a página do produto) */
+  function priceBlock(p, cls) {
+    var old = offPct(p) > 0;
+    return el('div', { class: cls || 'pc-price' }, hasPrice(p)
+      ? [old ? el('s', { text: money(p.oldPrice) }) : null, el('strong', { text: money(p.price) })]
+      : [el('strong', { class: 'consult', text: 'Sob consulta' })]);
+  }
+  function stockFlag(p, cls) {
+    if (soldOut(p)) return el('span', { class: (cls || 'pc-flag') + ' out', text: 'Esgotado' });
+    if (lastUnits(p)) return el('span', { class: (cls || 'pc-flag') + ' last' }, [icon('local_fire_department'), 'Últimas unidades!']);
+    return null;
+  }
+  function addControl(p, big) {
+    var box = el('div', { class: big ? 'pp-act' : 'pc-act' });
     function draw() {
       var q = cart[p.id] || 0;
-      action.textContent = '';
-      if (!q) action.appendChild(el('button', { type: 'button', class: 'pc-add', onclick: function () { setQty(p.id, 1); draw(); refreshCartBar(); } }, [icon('add'), 'Adicionar']));
-      else action.appendChild(stepper(q, function (n) { setQty(p.id, n); draw(); refreshCartBar(); }, p.name));
+      box.textContent = '';
+      if (soldOut(p)) { box.appendChild(el('button', { type: 'button', class: 'pc-add off', disabled: true }, ['Esgotado'])); return; }
+      if (!q) box.appendChild(el('button', { type: 'button', class: 'pc-add', onclick: function () { setQty(p.id, 1); draw(); refreshCartBar(); } }, [icon('add'), big ? 'Adicionar ao carrinho' : 'Adicionar']));
+      else box.appendChild(stepper(q, function (n) { setQty(p.id, n); draw(); refreshCartBar(); }, p.name, maxQty(p)));
     }
     draw();
-    var old = hasPrice({ price: p.oldPrice }) && hasPrice(p) && Number(p.oldPrice) > Number(p.price);
-    return el('article', { class: 'pc' }, [
-      el('div', { class: 'pc-img' }, [img ? el('img', { src: img, alt: p.name || '' }) : icon('sell'), ends ? el('span', { class: 'pc-badge', text: ends }) : null]),
+    return box;
+  }
+  function productCard(p) {
+    var img = safeImg(p.image), ends = endsLabel(p), off = offPct(p), flag = stockFlag(p);
+    return el('article', { class: 'pc' + (soldOut(p) ? ' is-out' : '') }, [
+      el('a', { class: 'pc-img', href: prodHref(p), 'aria-label': 'Ver ' + (p.name || 'produto') }, [
+        img ? el('img', { src: img, alt: '', loading: 'lazy' }) : icon('sell'),
+        off ? el('span', { class: 'pc-off', text: '-' + off + '%' }) : null,
+        flag,
+        ends && !flag ? el('span', { class: 'pc-badge', text: ends }) : null
+      ]),
       el('div', { class: 'pc-body' }, [
         catName(p) ? el('span', { class: 'pc-cat', text: catName(p) }) : null,
-        el('h3', { class: 'pc-name', text: p.name || '' }),
+        el('h3', { class: 'pc-name' }, [el('a', { href: prodHref(p), text: p.name || '' })]),
         p.desc ? el('p', { class: 'pc-desc', text: p.desc }) : null,
-        el('div', { class: 'pc-price' }, hasPrice(p)
-          ? [old ? el('s', { text: money(p.oldPrice) }) : null, el('strong', { text: money(p.price) })]
-          : [el('strong', { class: 'consult', text: 'Sob consulta' })]),
-        action
+        priceBlock(p),
+        addControl(p)
       ])
     ]);
   }
+
+  /* botão voltar flutuante */
+  var navStack = [];
+  function floatBack(fallback) {
+    return el('a', { class: 'fback', href: fallback, 'aria-label': 'Voltar', onclick: function (e) {
+      if (navStack.length > 1) { e.preventDefault(); history.back(); }
+    } }, [icon('arrow_back'), el('span', { class: 'lbl', text: 'Voltar' })]);
+  }
+
+  /* carrosséis (banner automático e fileiras manuais) */
+  var sliders = [];
+  function slider(track, dotsEl, auto) {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, i = 0, timer = null, resume = null, raf, dots = [];
+    function count() { return track.children.length; }
+    function stepW() { var c = track.children[0]; if (!c) return 0; return c.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0); }
+    function mark(m) { i = m; dots.forEach(function (d, k) { d.setAttribute('aria-current', k === m ? 'true' : 'false'); }); }
+    function go(m) { var w = stepW(); if (!w) return; track.scrollTo({ left: m * w, behavior: reduce ? 'auto' : 'smooth' }); mark(m); }
+    function start() { if (!auto || reduce || timer || document.hidden || count() < 2) return; timer = setInterval(function () { go((i + 1) % count()); }, 4500); }
+    function stop() { clearInterval(timer); timer = null; clearTimeout(resume); }
+    function later() { stop(); resume = setTimeout(start, 4000); }
+    if (dotsEl) for (var k = 0; k < count(); k++) (function (k) {
+      var b = el('button', { type: 'button', 'aria-label': 'Destaque ' + (k + 1), onclick: function () { go(k); later(); } });
+      dotsEl.appendChild(b); dots.push(b);
+    })(k);
+    track.addEventListener('scroll', function () {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () { var w = stepW(); if (!w) return; var m = Math.round(track.scrollLeft / w); if (m !== i && m >= 0 && m < count()) mark(m); });
+    }, { passive: true });
+    track.addEventListener('touchstart', stop, { passive: true });
+    track.addEventListener('touchend', later, { passive: true });
+    track.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') stop(); });
+    track.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') later(); });
+    mark(0); start();
+    var s = { stop: stop, start: start };
+    sliders.push(s);
+    return s;
+  }
+  function stopSliders() { sliders.forEach(function (s) { s.stop(); }); sliders = []; }
+  document.addEventListener('visibilitychange', function () { sliders.forEach(function (s) { if (document.hidden) s.stop(); else s.start(); }); });
+
+  /* destaques: mais visto, mais procurado, mais pedido, maior desconto, últimas unidades… */
+  var HL = null, hlBusy = false;
+  function loadHighlights() {
+    if (IS_ADMIN || hlBusy) return;
+    hlBusy = true;
+    api('GET', '/api/highlights').then(function (r) {
+      hlBusy = false;
+      var changed = JSON.stringify(r) !== JSON.stringify(HL);
+      HL = r;
+      if (changed) redrawBanners();
+    }, function () { hlBusy = false; });
+  }
+  function highlightItems() {
+    var live = liveProducts().filter(function (p) { return !soldOut(p); }), byId = {}, used = {}, out = [], h = HL || {};
+    live.forEach(function (p) { byId[p.id] = p; });
+    function push(p, tag, ic) { if (p && !used[p.id]) { used[p.id] = 1; out.push({ p: p, tag: tag, icon: ic }); } }
+    function firstOf(ids) { ids = ids || []; for (var i = 0; i < ids.length; i++) if (byId[ids[i]] && !used[ids[i]]) return byId[ids[i]]; return null; }
+    function firstFree(list) { for (var i = 0; i < list.length; i++) if (!used[list[i].id]) return list[i]; return null; }
+    var disc = live.filter(function (p) { return offPct(p) > 0; }).sort(function (a, b) { return discountOf(b) - discountOf(a); });
+    live.filter(function (p) { return p.featured; }).forEach(function (p) { push(p, 'Destaque', 'star'); });
+    push(firstOf(h.viewed), 'Mais visto', 'visibility');
+    push(firstOf(h.added), 'Mais procurado', 'trending_up');
+    push(firstOf(h.quoted), 'Mais pedido', 'shopping_cart');
+    push(firstFree(disc), 'Maior desconto', 'percent');
+    push(firstFree(live.filter(lastUnits)), 'Últimas unidades!', 'local_fire_department');
+    push(firstFree(live.filter(function (p) { return endsLabel(p); }).sort(function (a, b) { return Date.parse(a.end) - Date.parse(b.end); })), 'Acaba em breve', 'schedule');
+    while (out.length < 3 && firstFree(disc)) push(firstFree(disc), 'Em promoção', 'sell');
+    while (out.length < 3 && firstFree(live)) push(firstFree(live), 'Confira', 'sell');
+    return out.slice(0, 8);
+  }
+  function bannerCarousel() {
+    var items = highlightItems();
+    if (!items.length) return null;
+    var track = el('div', { class: 'bn-track' }), dots = el('div', { class: 'bn-dots' });
+    items.forEach(function (it) {
+      var p = it.p, img = safeImg(p.image), off = offPct(p);
+      track.appendChild(el('a', { class: 'bn', href: prodHref(p), 'aria-label': it.tag + ': ' + (p.name || '') }, [
+        el('div', { class: 'bn-txt' }, [
+          el('span', { class: 'bn-tag' }, [icon(it.icon), it.tag]),
+          el('strong', { class: 'bn-name', text: p.name || '' }),
+          el('span', { class: 'bn-price' }, hasPrice(p) ? [off ? el('s', { text: money(p.oldPrice) }) : null, el('b', { text: money(p.price) })] : [el('b', { text: 'Sob consulta' })]),
+          el('span', { class: 'bn-cta' }, ['Ver produto', icon('arrow_forward')])
+        ]),
+        el('div', { class: 'bn-img' }, [img ? el('img', { src: img, alt: '' }) : icon('sell'), off ? el('span', { class: 'bn-off', text: '-' + off + '%' }) : null])
+      ]));
+    });
+    var box = el('section', { class: 'bnr', 'aria-roledescription': 'carrossel', 'aria-label': 'Produtos em destaque' }, [track, items.length > 1 ? dots : null]);
+    box._slider = slider(track, items.length > 1 ? dots : null, true);
+    return box;
+  }
+  function redrawBanners() {
+    [].slice.call(document.querySelectorAll('.bnr')).forEach(function (b) {
+      if (b._slider) { b._slider.stop(); sliders = sliders.filter(function (s) { return s !== b._slider; }); }
+      var n = bannerCarousel();
+      if (n) b.replaceWith(n); else b.remove();
+    });
+  }
+  function bannerOn(where) { var pr = state.promo || {}; return where === 'home' ? pr.bannerHome !== false : pr.bannerShop !== false; }
+
+  /* categorias em fileiras que deslizam para o lado */
+  var rowScroll = {}, scrollMemo = {};
+  function catGroups(live) {
+    var cats = promoCats(), known = knownCats(), groups = [];
+    cats.forEach(function (c) {
+      var items = live.filter(function (p) { return p.cat === c.id; });
+      if (items.length) groups.push({ id: c.id, name: c.name, items: items });
+    });
+    var rest = live.filter(function (p) { return !p.cat || !known[p.cat]; });
+    if (rest.length) groups.push({ id: 'outros', name: groups.length ? 'Outros produtos' : 'Produtos', items: rest });
+    return groups;
+  }
+  var ROW_MAX = 12;
+  function catRow(g) {
+    var track = el('div', { class: 'cr-track' });
+    g.items.slice(0, ROW_MAX).forEach(function (p) { track.appendChild(productCard(p)); });
+    if (g.items.length > 2) track.appendChild(el('a', { class: 'cr-all', href: catHref(g.id) }, [
+      el('span', { class: 'cr-all-ic' }, [icon('arrow_forward')]), el('strong', { text: 'Ver todos' }),
+      el('small', { text: g.items.length + (g.items.length === 1 ? ' produto' : ' produtos') })
+    ]));
+    function by(dir) { track.scrollBy({ left: dir * track.clientWidth * 0.9, behavior: 'smooth' }); }
+    track.addEventListener('scroll', function () { rowScroll[g.id] = track.scrollLeft; }, { passive: true });
+    if (rowScroll[g.id]) requestAnimationFrame(function () { track.scrollLeft = rowScroll[g.id]; });
+    return el('section', { class: 'cr', 'aria-label': g.name }, [
+      el('div', { class: 'cr-head' }, [
+        el('h3', { text: g.name }),
+        el('a', { class: 'cr-more', href: catHref(g.id) }, ['Veja mais', icon('chevron_right')])
+      ]),
+      el('div', { class: 'cr-box' }, [
+        track,
+        el('button', { type: 'button', class: 'cr-nav prev', 'aria-label': 'Ver anteriores', onclick: function () { by(-1); } }, [icon('chevron_left')]),
+        el('button', { type: 'button', class: 'cr-nav next', 'aria-label': 'Ver mais produtos', onclick: function () { by(1); } }, [icon('chevron_right')])
+      ])
+    ]);
+  }
+  function openSortFor(f, update) {
+    var close = null;
+    var list = el('div', { class: 'bs-list', role: 'radiogroup', 'aria-label': 'Ordenar por' }, SORTS.map(function (s) {
+      var on = f.sort === s[0];
+      return el('button', { type: 'button', class: 'bs-opt', role: 'radio', 'aria-checked': on ? 'true' : 'false',
+        onclick: function () { f.sort = s[0]; if (close) close(); update(); } }, [el('span', { text: s[1] }), on ? icon('check') : null]);
+    }));
+    close = openSheet('Ordenar por', [list]);
+  }
+  function openSort(update) { openSortFor(promoFilter, update); }
+  function sortLabel(f) { return (SORTS.filter(function (s) { return s[0] === f.sort; })[0] || SORTS[0])[1]; }
+  function cartBar(main) {
+    cartBarEl = el('a', { class: 'cart-bar', href: '#carrinho' });
+    refreshCartBar();
+    add(main, cartBarEl);
+  }
+  function emptyShop(main) {
+    add(main, el('div', { class: 'shop-empty' }, [
+      el('span', { class: 'soon-ic' }, [icon('sell')]),
+      el('p', { text: 'Nenhuma promoção no ar agora. Volte em breve ou fale com um dos nossos especialistas.' }),
+      el('a', { class: 'btn-solid', href: '#vendedores' }, ['Falar com um especialista'])
+    ]));
+  }
+
+  /* página de promoções */
   function renderPromos() {
     var pr = state.promo || {}, main = el('main', { class: 'shop' }), live = liveProducts();
+    add(main, floatBack('#'));
     add(main, el('h2', { class: 'team-title', tabindex: '-1', text: pr.title || 'Promoções' }));
     if (pr.subtitle) add(main, el('p', { class: 'team-sub', text: pr.subtitle }));
-    if (!live.length) {
-      add(main, el('div', { class: 'shop-empty' }, [
-        el('span', { class: 'soon-ic' }, [icon('sell')]),
-        el('p', { text: 'Nenhuma promoção no ar agora. Volte em breve ou fale com um dos nossos especialistas.' }),
-        el('a', { class: 'btn-solid', href: '#vendedores' }, ['Falar com um especialista'])
-      ]));
-      add(main, el('a', { class: 'back-bottom', href: '#' }, [icon('arrow_back'), 'Voltar']));
-      return [hero(), main];
-    }
+    if (!live.length) { emptyShop(main); return [hero(), main]; }
+    if (bannerOn('shop')) { var bn = bannerCarousel(); if (bn) add(main, bn); }
+    var groups = catGroups(live);
     var cats = promoCats().filter(function (c) { return live.some(function (p) { return p.cat === c.id; }); });
     if (promoFilter.cat && !cats.some(function (c) { return c.id === promoFilter.cat; })) promoFilter.cat = '';
     var search = el('input', { type: 'search', class: 'sb-input', placeholder: 'Buscar produto', 'aria-label': 'Buscar produto', enterkeyhint: 'search', autocomplete: 'off' });
@@ -3258,10 +3690,13 @@
     var clearQ = el('button', { type: 'button', class: 'sb-clear', 'aria-label': 'Limpar busca' }, [icon('close')]);
     var filtBtn = el('button', { type: 'button', class: 'sb-btn' });
     var sortBtn = el('button', { type: 'button', class: 'sb-btn' });
-    var chips = cats.length > 1 ? el('div', { class: 'chips sb-chips', role: 'group', 'aria-label': 'Categorias' }) : null;
+    var chips = groups.length > 1 ? el('nav', { class: 'chips sb-chips', 'aria-label': 'Categorias' }, groups.map(function (g) {
+      return el('a', { class: 'chip', href: catHref(g.id), text: g.name });
+    })) : null;
     var meta = el('div', { class: 'shop-meta', 'aria-live': 'polite' });
-    var grid = el('div', { class: 'shop-grid' });
-    function update(scrollChip) {
+    var content = el('div', { class: 'shop-content' });
+    function searching() { return !!(promoFilter.q || filterCount(promoFilter) || promoFilter.sort !== 'destaque'); }
+    function update() {
       var n = filterCount(promoFilter);
       clearQ.hidden = !promoFilter.q;
       filtBtn.textContent = '';
@@ -3269,26 +3704,24 @@
       add(filtBtn, icon('tune')); add(filtBtn, el('span', { class: 'lbl', text: 'Filtros' }));
       if (n) add(filtBtn, el('span', { class: 'sb-badge', text: String(n) }));
       sortBtn.textContent = '';
-      add(sortBtn, icon('swap_vert'));
-      add(sortBtn, el('span', { class: 'lbl', text: (SORTS.filter(function (s) { return s[0] === promoFilter.sort; })[0] || SORTS[0])[1] }));
-      if (chips) {
-        chips.textContent = '';
-        [{ id: '', name: 'Todas' }].concat(cats).forEach(function (c) {
-          var b = el('button', { type: 'button', class: 'chip', 'aria-pressed': promoFilter.cat === c.id ? 'true' : 'false', text: c.name,
-            onclick: function () { promoFilter.cat = c.id; update(true); } });
-          chips.appendChild(b);
-          if (scrollChip && promoFilter.cat === c.id && c.id) setTimeout(function () { b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }, 0);
-        });
-      }
-      var list = filterProducts(live, promoFilter);
+      add(sortBtn, icon('swap_vert')); add(sortBtn, el('span', { class: 'lbl', text: sortLabel(promoFilter) }));
       meta.textContent = '';
+      content.textContent = '';
+      if (!searching()) {
+        meta.hidden = true;
+        groups.forEach(function (g) { content.appendChild(catRow(g)); });
+        return;
+      }
+      meta.hidden = false;
+      var list = filterProducts(live, promoFilter);
       add(meta, el('span', { text: list.length + (list.length === 1 ? ' produto' : ' produtos') }));
-      if (n || promoFilter.q) add(meta, el('button', { type: 'button', text: 'Limpar filtros', onclick: function () {
-        promoFilter.q = ''; promoFilter.cat = ''; promoFilter.min = ''; promoFilter.max = ''; promoFilter.disc = false; search.value = ''; update(true);
+      add(meta, el('button', { type: 'button', text: 'Limpar filtros', onclick: function () {
+        promoFilter.q = ''; promoFilter.cat = ''; promoFilter.min = ''; promoFilter.max = ''; promoFilter.disc = false; promoFilter.sort = 'destaque'; search.value = ''; update();
       } }));
-      grid.textContent = '';
+      var grid = el('div', { class: 'shop-grid' });
       if (!list.length) grid.appendChild(el('p', { class: 'shop-none', text: 'Nenhum produto encontrado. Tente outra busca ou limpe os filtros.' }));
       else list.forEach(function (p) { grid.appendChild(productCard(p)); });
+      content.appendChild(grid);
     }
     search.addEventListener('input', function () { promoFilter.q = search.value; update(); });
     search.addEventListener('keydown', function (e) { if (e.key === 'Enter') search.blur(); });
@@ -3301,12 +3734,81 @@
       chips
     ]));
     add(main, meta);
+    add(main, content);
+    update();
+    cartBar(main);
+    return [hero(), main];
+  }
+
+  /* página de uma categoria */
+  var catFilter = { id: '', q: '', sort: 'destaque' };
+  function renderCategory(id) {
+    var main = el('main', { class: 'shop' }), live = liveProducts();
+    var g = catGroups(live).filter(function (x) { return x.id === id; })[0];
+    var c = promoCats().filter(function (x) { return x.id === id; })[0];
+    if (catFilter.id !== id) catFilter = { id: id, q: '', sort: 'destaque' };
+    add(main, floatBack('#promocoes'));
+    add(main, el('h2', { class: 'team-title', tabindex: '-1', text: g ? g.name : c ? c.name : 'Categoria' }));
+    if (!g) {
+      add(main, el('p', { class: 'team-sub', text: 'Nenhum produto desta categoria está em promoção agora.' }));
+      add(main, el('a', { class: 'btn-solid', href: '#promocoes' }, [icon('sell'), 'Ver todas as promoções']));
+      cartBar(main);
+      return [hero(), main];
+    }
+    add(main, el('p', { class: 'team-sub', text: g.items.length + (g.items.length === 1 ? ' produto em promoção' : ' produtos em promoção') }));
+    var search = el('input', { type: 'search', class: 'sb-input', placeholder: 'Buscar em ' + g.name, 'aria-label': 'Buscar nesta categoria', enterkeyhint: 'search', autocomplete: 'off' });
+    search.value = catFilter.q;
+    var sortBtn = el('button', { type: 'button', class: 'sb-btn' });
+    var grid = el('div', { class: 'shop-grid' });
+    function update() {
+      sortBtn.textContent = '';
+      add(sortBtn, icon('swap_vert')); add(sortBtn, el('span', { class: 'lbl', text: sortLabel(catFilter) }));
+      var list = filterProducts(g.items, { q: catFilter.q, sort: catFilter.sort });
+      grid.textContent = '';
+      if (!list.length) grid.appendChild(el('p', { class: 'shop-none', text: 'Nenhum produto encontrado.' }));
+      else list.forEach(function (p) { grid.appendChild(productCard(p)); });
+    }
+    search.addEventListener('input', function () { catFilter.q = search.value; update(); });
+    search.addEventListener('keydown', function (e) { if (e.key === 'Enter') search.blur(); });
+    sortBtn.addEventListener('click', function () { openSortFor(catFilter, update); });
+    add(main, el('div', { class: 'shop-bar' }, [el('div', { class: 'sb-search' }, [icon('search'), search]), el('div', { class: 'sb-row one' }, [sortBtn])]));
     add(main, grid);
-    update(false);
-    add(main, el('a', { class: 'back-bottom', href: '#' }, [icon('arrow_back'), 'Voltar']));
-    cartBarEl = el('a', { class: 'cart-bar', href: '#carrinho' });
-    refreshCartBar();
-    add(main, cartBarEl);
+    update();
+    cartBar(main);
+    return [hero(), main];
+  }
+
+  /* página do produto */
+  function renderProduct(id) {
+    var main = el('main', { class: 'shop pp' }), p = liveById(id);
+    add(main, floatBack(p ? catHref(catIdOf(p)) : '#promocoes'));
+    if (!p) {
+      add(main, el('h2', { class: 'team-title', tabindex: '-1', text: 'Produto fora do ar' }));
+      add(main, el('p', { class: 'team-sub', text: 'Esta promoção terminou ou o produto foi retirado.' }));
+      add(main, el('a', { class: 'btn-solid', href: '#promocoes' }, [icon('sell'), 'Ver promoções']));
+      cartBar(main);
+      return [hero(), main];
+    }
+    var img = safeImg(p.image), off = offPct(p), ends = endsLabel(p), cn = catName(p);
+    add(main, el('div', { class: 'pp-img' }, [
+      img ? el('img', { src: img, alt: p.name || '' }) : icon('sell'),
+      off ? el('span', { class: 'pc-off big', text: '-' + off + '%' }) : null
+    ]));
+    var save = off && hasPrice(p) ? Number(p.oldPrice) - Number(p.price) : 0;
+    add(main, el('div', { class: 'pp-info' }, [
+      cn ? el('a', { class: 'pp-cat', href: catHref(catIdOf(p)) }, [cn, icon('chevron_right')]) : null,
+      el('h2', { class: 'team-title pp-name', tabindex: '-1', text: p.name || '' }),
+      p.code ? el('span', { class: 'pp-code', text: 'Cód. ' + p.code }) : null,
+      lastUnits(p) ? el('div', { class: 'pp-alert', role: 'status' }, [icon('local_fire_department'), el('span', {}, [el('strong', { text: 'Últimas unidades!' }), el('small', { text: 'Garanta a sua antes que acabe.' })])]) : null,
+      soldOut(p) ? el('div', { class: 'pp-alert out', role: 'status' }, [icon('inventory_2'), el('span', {}, [el('strong', { text: 'Esgotado' }), el('small', { text: 'Fale com um especialista para saber a reposição.' })])]) : null,
+      priceBlock(p, 'pp-price'),
+      save > 0 ? el('span', { class: 'pp-save', text: 'Você economiza ' + money(save) }) : null,
+      ends ? el('span', { class: 'pp-ends' }, [icon('schedule'), ends]) : null,
+      p.desc ? el('p', { class: 'pp-desc', text: p.desc }) : null,
+      addControl(p, true),
+      soldOut(p) ? el('a', { class: 'btn-line', href: '#vendedores' }, ['Falar com um especialista']) : null
+    ]));
+    cartBar(main);
     return [hero(), main];
   }
   function renderCart() {
@@ -3327,7 +3829,7 @@
           el('strong', { text: l.p.name || '' }),
           el('span', { class: 'cl-price', text: hasPrice(l.p) ? money(l.p.price) + (l.q > 1 ? ' cada' : '') : 'Sob consulta' }),
           el('div', { class: 'cl-row' }, [
-            stepper(l.q, function (n) { setQty(l.p.id, n); rerender(); }, l.p.name),
+            stepper(l.q, function (n) { setQty(l.p.id, n); rerender(); }, l.p.name, maxQty(l.p)),
             hasPrice(l.p) ? el('span', { class: 'cl-sub', text: money(Number(l.p.price) * l.q) }) : null
           ])
         ])
@@ -3543,27 +4045,47 @@
   /* ---------- rotas ---------- */
   var first = true;
   function rerender() { route(null, true); }
+  var lastView = null, lastName = null;
   function route(ev, keep) {
     if (car) { car.stop(); car = null; }
+    stopSliders();
     cartBarEl = null;
     closeSheets();
+    document.body.classList.remove('cart-on');
     var pm = /^\/p\/([a-z0-9-]+)\/?$/.exec(location.pathname);
     var name = IS_ADMIN ? 'painel' : pm ? 'p-' + pm[1] : location.hash.slice(1);
-    var view = ['vendedores', 'painel', 'promocoes', 'carrinho', 'cotacao'].indexOf(name) >= 0 ? name : name.indexOf('breve-') === 0 ? 'breve' : name.indexOf('p-') === 0 ? 'lt' : 'home';
+    var view, arg = '';
+    if (name.indexOf('produto/') === 0) { view = 'produto'; arg = decodeURIComponent(name.slice(8)); }
+    else if (name.indexOf('categoria/') === 0) { view = 'categoria'; arg = decodeURIComponent(name.slice(10)); }
+    else view = ['vendedores', 'painel', 'promocoes', 'carrinho', 'cotacao'].indexOf(name) >= 0 ? name : name.indexOf('breve-') === 0 ? 'breve' : name.indexOf('p-') === 0 ? 'lt' : 'home';
+    if (!keep && !IS_ADMIN) {
+      if (lastName !== null) scrollMemo[lastName] = window.scrollY;
+      if (navStack.length > 1 && navStack[navStack.length - 2] === name) navStack.pop();
+      else if (navStack[navStack.length - 1] !== name) navStack.push(name);
+    }
+    var shopView = view === 'promocoes' || view === 'categoria' || view === 'produto';
     var ltOk = view === 'lt' && (state.pages || []).some(function (p) { return p.slug === name.slice(2) && p.active !== false; });
     closeModals();
     applyTheme(view !== 'painel');
-    app.className = 'wrap' + (view === 'painel' ? ' is-panel' : '') + (view !== 'home' && !ltOk ? ' is-sub' : '') + (view === 'promocoes' ? ' is-shop' : '') + (ltOk ? ' is-lt' : '');
+    app.className = 'wrap' + (view === 'painel' ? ' is-panel' : '') + (view !== 'home' && !ltOk ? ' is-sub' : '') + (shopView ? ' is-shop' : '') + (ltOk ? ' is-lt' : '');
+    document.body.classList.toggle('has-fback', shopView);
     app.textContent = '';
     if (view !== 'painel') { statusEl = saveBtn = discardBtn = editorBody = null; panel.edit = null; document.body.classList.remove('adm-lock'); panel.menu = false; }
-    var views = { vendedores: renderSellers, painel: renderPanel, promocoes: renderPromos, carrinho: renderCart, cotacao: renderQuote };
+    var views = { vendedores: renderSellers, painel: renderPanel, promocoes: renderPromos, carrinho: renderCart, cotacao: renderQuote,
+      categoria: function () { return renderCategory(arg); }, produto: function () { return renderProduct(arg); } };
     (views[view] ? views[view]() : view === 'breve' ? renderSoon(name.slice(6)) : view === 'lt' ? renderCustomPage(name.slice(2)) : renderHome()).forEach(function (n) { add(app, n); });
     if (!first && !keep) {
-      window.scrollTo(0, 0);
+      var back = (lastView === 'produto' || lastView === 'categoria') && (view === 'promocoes' || view === 'categoria') && scrollMemo[name] != null;
+      window.scrollTo(0, back ? scrollMemo[name] : 0);
       var h = (view !== 'home' && view !== 'painel' && app.querySelector('.team-title')) || (view === 'breve' && app.querySelector('.soon h2'));
       if (h) h.focus({ preventScroll: true });
     }
-    if (!keep && !IS_ADMIN) track({ type: 'view', ref: view === 'lt' ? 'p/' + name.slice(2) : view });
+    if (!keep && !IS_ADMIN) {
+      var lp = view === 'produto' ? liveById(arg) : null;
+      track(lp ? { type: 'view', ref: 'produto', productId: lp.id, productName: lp.name }
+        : { type: 'view', ref: view === 'lt' ? 'p/' + name.slice(2) : view === 'categoria' ? 'categoria/' + arg : view });
+    }
+    if (!keep) { lastView = view; lastName = name; }
     first = false;
   }
   window.addEventListener('hashchange', function () { if (!IS_ADMIN) route(); });
@@ -3577,6 +4099,7 @@
   window.addEventListener('scroll', function () { cancelAnimationFrame(stuckRaf); stuckRaf = requestAnimationFrame(checkStuck); }, { passive: true });
   route();
   startPolling();
+  if (!IS_ADMIN) { loadHighlights(); setInterval(function () { if (!document.hidden) loadHighlights(); }, 300000); }
 })();
 </script>
 </body>

@@ -13,6 +13,9 @@ Página de vendas (mobile) com painel administrativo completo.
 - **Cotações:** histórico de cada pedido enviado pelo WhatsApp (vendedor, itens, valores), com exportação em CSV.
 - **Produtos:** cadastro manual ou importação por planilha CSV + ZIP de fotos; preços, promoção, início e fim programados, pausa.
 - **Categorias**, **Vendedores**, **Página inicial**, **Páginas** (criador estilo Linktree), **Aparência** (cores), **Empresas**, **Redes sociais**, **Topo e rodapé**.
+- **Loja:** produtos separados por categoria em fileiras que deslizam para o lado, com "Veja mais" abrindo a página da categoria; página própria para cada produto; botão Voltar flutuante.
+- **Estoque:** campo de estoque em cada produto (e coluna `estoque` na planilha). Não aparece no site: com 1 unidade mostra "Últimas unidades!" e com 0 mostra "Esgotado".
+- **Banner de destaques:** na página inicial e nas promoções, escolhe sozinho o mais visto, o mais procurado, o mais pedido, o maior desconto, as últimas unidades e os marcados como Destaque.
 - **Fotos em lote:** em Produtos → Fotos em lote, envie várias fotos (soltas ou num ZIP) com o nome igual ao código do produto. Antes de aplicar, o painel lista os produtos que já têm foto e serão substituídos, os que vão receber foto e as fotos sem produto.
 - **Usuários e níveis de acesso:** criar, editar e remover acessos, trocar a própria senha.
   - **Administrador:** faz tudo, inclusive gerenciar usuários.
